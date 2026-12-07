@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — عبدالعزيز وائل</title>
+<style>
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{--paper:#f4f2ec;--paper2:#e9e5db;--card:#fbfaf6;--ink:#14130f;--soft:#5d5a4f;--red:#b30b18;--lime:#d9f24a;--line:rgba(20,19,15,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:16px;line-height:1.65;font-weight:500}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header.bar{position:sticky;top:0;z-index:5;background:rgba(244,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar__in{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-size:14px}
+.bar__sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--ink)}
+.btn--main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn--main:hover{background:#000}
+.btn--red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn--ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:default}
+main{padding:26px 0 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.gate{max-width:430px;margin:8vh auto 0}
+.gate h1{font-size:26px;font-weight:800;margin-bottom:6px}
+.gate p{color:var(--soft);font-size:15px;margin-bottom:18px}
+label.f{display:block;margin-bottom:14px}
+label.f span{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:6px}
+input.i,textarea.i,select.i{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px}
+textarea.i{resize:vertical;min-height:76px;line-height:1.6}
+input.i:focus,textarea.i:focus,select.i:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.hint{font-size:13px;color:var(--soft);line-height:1.5}
+.msg{border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:none}
+.msg.on{display:block}
+.msg.err{background:#fde8e9;color:#8c0712}
+.msg.ok{background:#eef7d4;color:#3c4a06}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.plist{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.pitem{display:flex;gap:8px;align-items:center;text-align:right;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font-size:15px}
+.pitem b{font-weight:700}
+.pitem small{display:block;color:var(--soft);font-size:12px;font-weight:500}
+.pitem.is-on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(20,19,15,.1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.imgs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.imgrow{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.imgrow img{width:64px;height:64px;object-fit:cover;border-radius:9px;background:var(--paper2)}
+.imgrow .fields{display:flex;flex-direction:column;gap:6px;min-width:0}
+.imgrow input{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13px;background:#fff}
+.rowbtns{display:flex;flex-direction:column;gap:4px}
+.mini{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1}
+.mini:hover{border-color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sect{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sect h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--paper2);border-radius:999px;padding:3px 10px;margin-inline-start:8px;color:var(--soft)}
+.status{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar__in">
+    <div class="brand"><span class="dot">ع</span> لوحة التحكم</div>
+    <span class="bar__sp"></span>
+    <a class="btn btn--ghost" href="./" target="_blank" rel="noopener">الموقع ↗</a>
+    <button class="btn btn--ghost" id="logoutBtn" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. login -->
+  <section class="card gate" id="gate">
+    <h1>تسجيل الدخول</h1>
+    <p>لوحة تعديل الأعمال. البيانات بتتحفظ في المستودع نفسه، والموقع بيتحدث بعد دقيقة تقريبًا.</p>
+    <div class="msg" id="gateMsg"></div>
+    <label class="f"><span>كلمة المرور</span><input class="i" id="pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+    <button class="btn btn--main" id="loginBtn" style="width:100%">دخول</button>
+  </section>
+
+  <!-- 2. token -->
+  <section class="card gate" id="tokenGate" hidden>
+    <h1>مفتاح النشر</h1>
+    <p>الصفحة بتحفظ التعديلات في جيت هاب. الصق مفتاح GitHub مرة واحدة على الجهاز ده، وهيتحفظ في المتصفح بس ومش بيتكتب في الكود.</p>
+    <div class="msg" id="tokenMsg"></div>
+    <label class="f"><span>GitHub fine-grained token (Contents: Read and write)</span><input class="i" id="token" type="password" placeholder="github_pat_..." dir="ltr"></label>
+    <button class="btn btn--main" id="tokenBtn" style="width:100%">حفظ المفتاح</button>
+  </section>
+
+  <!-- 3. editor -->
+  <section id="editor" hidden>
+    <div class="msg" id="msg"></div>
+    <div class="layout">
+      <div>
+        <div class="card" style="padding:14px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <b style="font-size:15px">الأعمال</b><span class="tag" id="countTag">0</span>
+          </div>
+          <div class="plist" id="plist"></div>
+          <button class="btn" id="addBtn" style="width:100%;margin-top:10px">+ مشروع جديد</button>
+        </div>
+        <p class="hint" style="margin-top:10px">الترتيب هنا هو ترتيب الظهور في الموقع. غيّر القسم (التصنيف) وعدّل الصور من الفورم.</p>
+      </div>
+
+      <div class="card" id="formCard">
+        <div class="grid2">
+          <label class="f"><span>اسم المشروع (العنوان)</span><input class="i" data-f="title" type="text"></label>
+          <label class="f"><span>السطر الصغير تحت العنوان</span><input class="i" data-f="sub" type="text"></label>
+          <label class="f"><span>عدد الأعمال (زي: 12 تصميم)</span><input class="i" data-f="meta" type="text"></label>
+          <label class="f"><span>القسم</span><select class="i" data-f="cat" id="catSel"></select></label>
+          <label class="f"><span>التسمية الإنجليزية</span><input class="i" data-f="en" type="text" dir="ltr"></label>
+          <label class="f"><span>الرقم</span><input class="i" data-f="num" type="text" dir="ltr"></label>
+        </div>
+        <label class="f"><span>الوصف الكامل</span><textarea class="i" data-f="desc"></textarea></label>
+        <label class="f"><span>السطر السفلي (العميل والسنة)</span><input class="i" data-f="foot" type="text"></label>
+
+        <div class="sect">
+          <h3>الصور <span class="tag" id="imgCount">0</span></h3>
+          <div class="imgs" id="imgs"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <label class="btn" style="cursor:pointer">+ ارفع صورة<input type="file" id="file" accept="image/*" multiple hidden></label>
+            <button class="btn btn--ghost" id="pathBtn">+ صورة بمسار</button>
+          </div>
+          <p class="hint" style="margin-top:8px">الرفع بيحفظ الصورة في <span dir="ltr">assets/work/</span> جوه المستودع. الحد ~2 ميجا للصورة.</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--main" id="saveBtn">حفظ ونشر</button>
+          <button class="btn" id="delBtn">حذف المشروع</button>
+          <span class="status" id="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var OWNER = 'abdelazizwael520-blip';
+  var REPO = 'abdelazizwael520-blip.github.io';
+  var BRANCH = 'main';
+  var DATA_PATH = 'data/projects.js';
+  var PASS_SHA = '20b9d6e877224a9e14519ee7b7a41c26296c4f21d82b21fa1422f71d8792fad8';
+  var TOKEN_KEY = 'aw_gh_pat';
+  var SESSION_KEY = 'aw_admin_ok';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { projects: [], cats: [], sel: 0, token: localStorage.getItem(TOKEN_KEY) || '' };
+  var pending = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function say(el, text, kind) {
+    el.className = 'msg on ' + (kind || 'ok');
+    el.textContent = text;
+  }
+  function clear(el) { el.className = 'msg'; el.textContent = ''; }
+
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function sha256(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(hex);
+  }
+  function b64Text(text) {
+    var bytes = new TextEncoder().encode(text), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64Bytes(buf) {
+    var bytes = new Uint8Array(buf), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function api(path) {
+    return 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path;
+  }
+  function headers() {
+    return { Authorization: 'Bearer ' + state.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  }
+
+  function ghGet(path) {
+    return fetch(api(path) + '?ref=' + BRANCH, { headers: headers() }).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || ('HTTP ' + r.status)); });
+      return r.json();
+    });
+  }
+  function ghPut(path, contentB64, message) {
+    return ghGet(path).then(function (cur) {
+      var body = { message: message, content: contentB64, branch: BRANCH };
+      if (cur && cur.sha) body.sha = cur.sha;
+      return fetch(api(path), { method: 'PUT', headers: headers(), body: JSON.stringify(body) }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(j.message || ('HTTP ' + r.status));
+          return j;
+        });
+      });
+    });
+  }
+
+  function parseData(text) {
+    var w = {};
+    new Function('window', text)(w);
+    return { projects: w.PROJECTS || [], cats: w.CATS || [] };
+  }
+
+  function fileText() {
+    return '/* بيانات الأعمال — تتعدل من لوحة التحكم admin.html */\n' +
+      'window.CATS = ' + JSON.stringify(state.cats) + ';\n\n' +
+      'window.PROJECTS = ' + JSON.stringify(state.projects, null, 1) + ';\n';
+  }
+
+  /* ---------- gate ---------- */
+  function showEditor() {
+    $('gate').hidden = true;
+    $('tokenGate').hidden = true;
+    $('editor').hidden = false;
+    $('logoutBtn').hidden = false;
+    render();
+  }
+
+  $('loginBtn').addEventListener('click', function () {
+    var v = $('pass').value;
+    if (!v) { say($('gateMsg'), 'اكتب كلمة المرور.', 'err'); return; }
+    sha256(v).then(function (h) {
+      if (h === PASS_SHA) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        $('pass').value = '';
+        if (!state.token) { $('gate').hidden = true; $('tokenGate').hidden = false; }
+        else { verifyToken().then(showEditor, function () { $('gate').hidden = true; $('tokenGate').hidden = false; }); }
+      } else {
+        say($('gateMsg'), 'كلمة المرور غلط.', 'err');
+      }
+    });
+  });
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('loginBtn').click(); });
+
+  function verifyToken() {
+    return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, { headers: headers() }).then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error('المفتاح مش مقبول');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  $('tokenBtn').addEventListener('click', function () {
+    var t = $('token').value.trim();
+    if (!t) { say($('tokenMsg'), 'الصق المفتاح الأول.', 'err'); return; }
+    state.token = t;
+    say($('tokenMsg'), 'بنتأكد من المفتاح…');
+    verifyToken().then(function () {
+      localStorage.setItem(TOKEN_KEY, t);
+      $('token').value = '';
+      showEditor();
+    }, function (e) {
+      state.token = localStorage.getItem(TOKEN_KEY) || '';
+      say($('tokenMsg'), 'المفتاح مش شغال: ' + e.message, 'err');
+    });
+  });
+
+  $('logoutBtn').addEventListener('click', function () {
+    sessionStorage.removeItem(SESSION_KEY);
+    location.reload();
+  });
+
+  /* ---------- data ---------- */
+  function load() {
+    return fetch(DATA_PATH + '?t=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('مش لاقي ملف البيانات');
+      return r.text();
+    }).then(function (txt) {
+      var d = parseData(txt);
+      state.projects = d.projects;
+      state.cats = d.cats.length ? d.cats : [{ k: 'social', label: 'حملات سوشيال' }];
+      state.sel = 0;
+    });
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    $('countTag').textContent = state.projects.length;
+    $('plist').innerHTML = state.projects.map(function (p, i) {
+      return '<button class="pitem' + (i === state.sel ? ' is-on' : '') + '" data-i="' + i + '">' +
+        '<span style="flex:1"><b>' + esc(p.title) + '</b><small>' + esc(p.meta || '') + ' · ' + esc(catLabel(p.cat)) + '</small></span>' +
+        '<span style="color:var(--soft);font-size:12px" dir="ltr">' + esc(p.num || '') + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('plist').children, function (el) {
+      el.addEventListener('click', function () { state.sel = +el.getAttribute('data-i'); render(); });
+    });
+    $('catSel').innerHTML = state.cats.map(function (c) {
+      return '<option value="' + esc(c.k) + '">' + esc(c.label) + '</option>';
+    }).join('');
+    renderForm();
+  }
+
+  function catLabel(k) {
+    var c = state.cats.filter(function (x) { return x.k === k; })[0];
+    return c ? c.label : k;
+  }
+
+  function cur() { return state.projects[state.sel]; }
+
+  function renderForm() {
+    var p = cur();
+    $('formCard').style.opacity = p ? 1 : .4;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (el) {
+      var f = el.getAttribute('data-f');
+      el.value = p ? (p[f] == null ? '' : p[f]) : '';
+      el.disabled = !p;
+      el.oninput = function () { if (cur()) cur()[f] = el.value; };
+      el.onchange = el.oninput;
+    });
+    $('imgCount').textContent = p ? (p.imgs || []).length : 0;
+    var box = $('imgs');
+    box.innerHTML = p ? (p.imgs || []).map(function (im, i) {
+      return '<div class="imgrow" data-i="' + i + '">' +
+        '<img src="' + esc(im.src) + '" alt="">' +
+        '<div class="fields">' +
+        '<input data-k="src" value="' + esc(im.src) + '" dir="ltr" placeholder="مسار الصورة">' +
+        '<input data-k="alt" value="' + esc(im.alt) + '" placeholder="وصف الصورة (للوصول)">' +
+        '<input data-k="cap" value="' + esc(im.cap || '') + '" placeholder="تعليق يظهر تحت الصورة (اختياري)">' +
+        '</div>' +
+        '<div class="rowbtns">' +
+        '<button class="mini" data-act="up" title="فوق">↑</button>' +
+        '<button class="mini" data-act="down" title="تحت">↓</button>' +
+        '<button class="mini" data-act="del" title="حذف">✕</button>' +
+        '</div></div>';
+    }).join('') : '';
+    Array.prototype.forEach.call(box.querySelectorAll('.imgrow'), function (row) {
+      var i = +row.getAttribute('data-i');
+      Array.prototype.forEach.call(row.querySelectorAll('input'), function (inp) {
+        inp.addEventListener('input', function () {
+          cur().imgs[i][inp.getAttribute('data-k')] = inp.value;
+        });
+      });
+      Array.prototype.forEach.call(row.querySelectorAll('.mini'), function (b) {
+        b.addEventListener('click', function () {
+          var a = b.getAttribute('data-act'), arr = cur().imgs, item = arr[i];
+          if (a === 'del') arr.splice(i, 1);
+          else if (a === 'up' && i > 0) { arr.splice(i, 1); arr.splice(i - 1, 0, item); }
+          else if (a === 'down' && i < arr.length - 1) { arr.splice(i, 1); arr.splice(i + 1, 0, item); }
+          else return;
+          renderForm();
+        });
+      });
+    });
+  }
+
+  /* ---------- actions ---------- */
+  $('addBtn').addEventListener('click', function () {
+    var n = state.projects.length + 1;
+    state.projects.push({
+      id: 'case-' + Date.now().toString(36),
+      num: ('0' + n).slice(-2),
+      en: 'NEW PROJECT',
+      cat: (state.cats[1] || state.cats[0]).k,
+      title: 'مشروع جديد',
+      sub: 'اكتب السطر الصغير',
+      meta: '0 تصميم',
+      desc: '',
+      foot: '',
+      imgs: []
+    });
+    state.sel = state.projects.length - 1;
+    render();
+    $('status').textContent = 'مشروع جديد — لسه محتاج حفظ.';
+  });
+
+  $('delBtn').addEventListener('click', function () {
+    var p = cur();
+    if (!p) return;
+    if (!confirm('تحذف "' + p.title + '"؟ الحذف بيتم بعد الحفظ.')) return;
+    state.projects.splice(state.sel, 1);
+    state.sel = Math.max(0, state.sel - 1);
+    render();
+    $('status').textContent = 'اتشال من القائمة — اضغط حفظ ونشر.';
+  });
+
+  $('pathBtn').addEventListener('click', function () {
+    if (!cur()) return;
+    var src = prompt('مسار الصورة داخل المستودع، مثال: assets/img/p49.jpg');
+    if (!src) return;
+    cur().imgs.push({ src: src.trim(), alt: '', cap: '' });
+    renderForm();
+  });
+
+  $('file').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length || !cur()) return;
+    var i = 0;
+    setBusy(true, 'بنرفع الصور…');
+    (function next() {
+      if (i >= files.length) { setBusy(false); $('status').textContent = 'الصور اترفعت — اضغط حفظ ونشر لو لسه. '; renderForm(); return; }
+      var f = files[i++];
+      if (f.size > 2.2 * 1024 * 1024) { $('status').textContent = 'الصورة ' + f.name + ' أكبر من ٢ ميجا، اتخطت.'; next(); return; }
+      var slug = 'assets/work/' + Date.now().toString(36) + '-' + f.name.replace(/[^\w.\-]+/g, '-').toLowerCase();
+      f.arrayBuffer().then(function (buf) {
+        return ghPut(slug, b64Bytes(buf), 'رفع صورة ' + f.name + ' من لوحة التحكم');
+      }).then(function () {
+        cur().imgs.push({ src: slug, alt: '', cap: '' });
+        $('status').textContent = 'اترفعت ' + f.name;
+        next();
+      }, function (err) {
+        $('status').textContent = 'فشل رفع ' + f.name + ': ' + err.message;
+        next();
+      });
+    })();
+    e.target.value = '';
+  });
+
+  function setBusy(on, text) {
+    pending = on;
+    $('saveBtn').disabled = on;
+    $('delBtn').disabled = on;
+    $('addBtn').disabled = on;
+    if (text) $('status').textContent = text;
+  }
+
+  $('saveBtn').addEventListener('click', function () {
+    if (pending) return;
+    var bad = state.projects.filter(function (p) { return !p.title || !String(p.title).trim(); });
+    if (bad.length) { say($('msg'), 'فيه مشروع من غير عنوان. كمّل العناوين الأول.', 'err'); return; }
+    clear($('msg'));
+    setBusy(true, 'بنحفظ في المستودع…');
+    ghPut(DATA_PATH, b64Text(fileText()), 'تحديث الأعمال من لوحة التحكم')
+      .then(function (r) {
+        setBusy(false);
+        say($('msg'), 'اتحفظ ✔ الموقع بيتحدث خلال دقيقة تقريبًا. (' + (r.commit && r.commit.sha ? r.commit.sha.slice(0, 7) : 'ok') + ')', 'ok');
+        $('status').textContent = '';
+      }, function (err) {
+        setBusy(false);
+        say($('msg'), 'الحفظ فشل: ' + err.message, 'err');
+      });
+  });
+
+  /* ---------- boot ---------- */
+  if (sessionStorage.getItem(SESSION_KEY) === '1' && state.token) {
+    load().then(showEditor, function (e) { say($('gateMsg'), 'مش قادر أجيب البيانات: ' + e.message, 'err'); });
+  } else if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    $('gate').hidden = true; $('tokenGate').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
