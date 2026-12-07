@@ -831,6 +831,25 @@
   io.observe(h);
 })();
 </script>
+<div class="pv" id="pv" aria-hidden="true">
+  <div class="pv__panel" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="pv__bar">
+      <div>
+        <span class="pv__num" id="pvNum"></span>
+        <h3 class="pv__t" id="pvTitle"></h3>
+        <p class="pv__sub" id="pvSub"></p>
+      </div>
+      <button class="pv__x" id="pvClose" type="button" aria-label="اقفل المشروع">✕</button>
+    </div>
+    <div class="pv__track" id="pvTrack" tabindex="0" aria-label="صور المشروع"></div>
+    <div class="pv__foot">
+      <button class="pv__arrow" id="pvPrev" type="button" aria-label="الصورة السابقة">→</button>
+      <span class="pv__count" id="pvCount"></span>
+      <button class="pv__arrow" id="pvNext" type="button" aria-label="الصورة الجاية">←</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* works: filtering, and the project viewer */
 (function () {
