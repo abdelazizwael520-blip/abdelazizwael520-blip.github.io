@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body id="top">
 
@@ -843,6 +843,47 @@
     var pid = location.hash.slice(1);
     var card = grid.querySelector('[data-project="' + pid + '"]');
     if (card) window.setTimeout(function () { open(pid, card); }, 80);
+  }
+})();
+</script>
+
+<script>
+/* motion: staggered rows, portrait parallax, nav state */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  document.documentElement.classList.add('motion');
+
+  var rows = [].slice.call(document.querySelectorAll('.svc__row, .faq__item'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    rows.forEach(function (r, i) {
+      r.style.setProperty('--sd', ((i % 4) * 65) + 'ms');
+      io.observe(r);
+    });
+  } else {
+    rows.forEach(function (r) { r.classList.add('in'); });
+  }
+
+  var pic = document.querySelector('.portrait img');
+  var ticking = false;
+  function parallax() {
+    ticking = false;
+    if (!pic) return;
+    var r = pic.getBoundingClientRect();
+    var mid = r.top + r.height / 2 - window.innerHeight / 2;
+    var y = Math.max(-26, Math.min(26, -mid * 0.05));
+    pic.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.03)';
+  }
+  if (pic) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+    parallax();
   }
 })();
 </script>
