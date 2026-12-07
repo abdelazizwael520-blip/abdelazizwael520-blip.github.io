@@ -427,10 +427,16 @@ body.pv-lock{overflow:hidden}
 
 .wcard[hidden]{display:none}
 @media (max-width:640px){
-  .wcard{padding-top:clamp(48px,13vw,64px)}
-  .wcard__fan{height:clamp(76px,20vw,104px)}
-  .fan__i{width:clamp(92px,26vw,120px)}
-  .wcard__panel{min-height:clamp(146px,40vw,176px)}
+  .wcard{padding-top:clamp(46px,12vw,60px)}
+  .wcard__fan{height:clamp(66px,17vw,88px)}
+  .fan__i{width:clamp(74px,21vw,92px);padding:4px;border-radius:9px}
+  .wcard__panel{min-height:clamp(140px,38vw,168px)}
+  .wcard.is-live .fan__i--1{transform:translate(-94%,-2%) rotate(-9deg)}
+  .wcard.is-live .fan__i--2{transform:translate(-50%,-11%) rotate(0deg) scale(1.03)}
+  .wcard.is-live .fan__i--3{transform:translate(-6%,-2%) rotate(9deg)}
+  .wcard:hover .fan__i--1{transform:translate(-100%,-10%) rotate(-12deg)}
+  .wcard:hover .fan__i--2{transform:translate(-50%,-19%) rotate(0deg) scale(1.05)}
+  .wcard:hover .fan__i--3{transform:translate(0%,-10%) rotate(12deg)}
 }
 .pv__count{direction:ltr;unicode-bidi:isolate}
 .pv__track{flex:1 1 auto;min-height:0}
