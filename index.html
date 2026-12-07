@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body id="top">
 
@@ -663,7 +663,7 @@
   </div>
 </div>
 
-<script src="data/projects.js"></script>
+<script src="data/projects.js?v=14"></script>
 <script>
 /* works: filtering, and the project viewer */
 (function () {
@@ -735,6 +735,19 @@
   }
 
   renderWorks();
+
+  // keep the page fresh: re-read the data file past any cache and re-render if it changed
+  if (window.fetch) {
+    fetch('data/projects.js?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (txt) {
+      var w = {};
+      new Function('window', txt)(w);
+      if (!w.PROJECTS || !w.PROJECTS.length) return;
+      if (JSON.stringify(w.PROJECTS) === JSON.stringify(PROJECTS)) return;
+      PROJECTS = w.PROJECTS;
+      CATS = w.CATS && w.CATS.length ? w.CATS : CATS;
+      renderWorks();
+    }).catch(function () {});
+  }
 
   function applyFilter(cat) {
     var cards = Array.prototype.slice.call(grid.children);
