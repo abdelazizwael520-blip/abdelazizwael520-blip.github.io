@@ -312,3 +312,20 @@ section[id],.shead,.wgrid,.case,.faq__item,.svc__row,.brief{scroll-margin-top:11
 @media (prefers-reduced-motion:reduce){
   .rv,.rv--soft{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* ---------- hero headline: masked line rise + lime sweep ---------- */
+.hero__h .hl-line{display:block;overflow:hidden;padding-block:.04em}
+.hero__h .hl-line__in{display:block;transform:translate3d(0,112%,0)}
+.hero__h.is-live .hl-line__in{animation:lineRise .82s cubic-bezier(.19,1,.22,1) both}
+.hero__h.is-live .hl-line:nth-child(1) .hl-line__in{animation-delay:.02s}
+.hero__h.is-live .hl-line:nth-child(2) .hl-line__in{animation-delay:.16s}
+@keyframes lineRise{from{transform:translate3d(0,112%,0)}to{transform:translate3d(0,0,0)}}
+.hero__h mark.hl--sweep{background-color:transparent;background-image:linear-gradient(var(--lime),var(--lime));
+  background-repeat:no-repeat;background-position:100% 50%;background-size:0% 100%;border-radius:10px}
+.hero__h.is-live mark.hl--sweep{animation:hlSweep .48s cubic-bezier(.22,.61,.36,1) .58s both}
+@keyframes hlSweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){
+  .hero__h .hl-line{overflow:visible}
+  .hero__h .hl-line__in{transform:none!important;animation:none!important}
+  .hero__h mark.hl--sweep{background-size:100% 100%!important;animation:none!important}
+}

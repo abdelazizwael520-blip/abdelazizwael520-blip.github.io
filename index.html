@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body id="top">
 
@@ -41,7 +41,7 @@
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <span class="chip"><i class="dot" aria-hidden="true"></i>متاح لمشاريع جديدة</span>
-      <h1 class="hero__h">من الفكرة<br>لحد <mark class="hl">النشر.</mark></h1>
+      <h1 class="hero__h" aria-label="من الفكرة لحد النشر."><span class="hl-line"><span class="hl-line__in">من الفكرة</span></span><span class="hl-line"><span class="hl-line__in">لحد <mark class="hl hl--sweep">النشر.</mark></span></span></h1>
       <p class="hero__p">أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
       <div class="hero__actions">
         <a class="btn" href="#work"><span>شوف الأعمال</span><i class="btn__circ" aria-hidden="true">←</i></a>
@@ -835,7 +835,7 @@
   });
 
   /* the hero plays on load instead of on scroll */
-  var hero = document.querySelectorAll('.hero__copy > *, .hero__media');
+  var hero = document.querySelectorAll('.hero__copy > .chip, .hero__copy > .hero__p, .hero__copy > .hero__actions, .hero__media');
   for (var h = 0; h < hero.length; h++) {
     (function (el, i) {
       el.style.transitionDelay = (90 + i * 80) + 'ms';
@@ -844,6 +844,29 @@
       setTimeout(function () { el.classList.remove('rv', 'rv--in', 'rv--soft'); el.style.transitionDelay = ''; }, 900 + i * 80);
     })(hero[h], h);
   }
+})();
+</script>
+
+<script>
+/* the hero headline replays each time it comes back into view */
+(function () {
+  var h = document.querySelector('.hero__h');
+  if (!h) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { h.classList.add('is-live'); return; }
+  if (!('IntersectionObserver' in window)) { h.classList.add('is-live'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        h.classList.remove('is-live');
+        void h.offsetWidth;
+        h.classList.add('is-live');
+      } else {
+        h.classList.remove('is-live');
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(h);
 })();
 </script>
 </body>
