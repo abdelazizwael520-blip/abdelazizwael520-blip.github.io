@@ -177,7 +177,7 @@ a { color: inherit; text-decoration: none; }
 }
 .bio__media, .bg__media, .contact__media {
   margin: 0;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: var(--tint);
 }
@@ -329,7 +329,7 @@ a:focus-visible, .hero__cta:focus-visible {
   .hero__media img { width: 100%; height: 100%; object-fit: contain; }
 
   .bio__grid, .bg__grid, .contact__grid { grid-template-columns: 1fr; }
-  .bio__media, .bg__media, .contact__media { aspect-ratio: 4 / 5; }
+  .bio__media, .bg__media, .contact__media { aspect-ratio: 1 / 1; }
   .bg__cols { grid-template-columns: 1fr; gap: 34px; }
 
   .case { grid-template-columns: 1fr; gap: 22px; padding-block: 44px; }
