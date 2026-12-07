@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body id="top">
 
@@ -792,6 +792,58 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
     flash('اتنزل ملف brief.txt.');
   });
+})();
+</script>
+
+<script>
+/* entrance animations: only runs when motion is welcome, so nothing can hide content otherwise */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = [
+    ['.shead > *', 70],
+    ['.wcard', 55],
+    ['.case', 50],
+    ['.svc__row', 45],
+    ['.faq__item', 40],
+    ['.brief__card', 60],
+    ['.about__card > *', 60],
+    ['.method__card > *', 60],
+    ['.cta__card > *', 60],
+    ['.gal img', 30]
+  ];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('rv--in');
+      io.unobserve(el);
+      var ms = parseInt(el.style.transitionDelay || '0', 10);
+      setTimeout(function () { el.classList.remove('rv', 'rv--in'); el.style.transitionDelay = ''; }, 700 + ms);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+  groups.forEach(function (g) {
+    var els = document.querySelectorAll(g[0]);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.classList.contains('rv')) continue;
+      el.style.transitionDelay = Math.min(i, 6) * g[1] + 'ms';
+      el.classList.add('rv');
+      io.observe(el);
+    }
+  });
+
+  /* the hero plays on load instead of on scroll */
+  var hero = document.querySelectorAll('.hero__copy > *, .hero__media');
+  for (var h = 0; h < hero.length; h++) {
+    (function (el, i) {
+      el.style.transitionDelay = (90 + i * 80) + 'ms';
+      el.classList.add('rv', 'rv--soft');
+      setTimeout(function () { el.classList.add('rv--in'); }, 60 + i * 80);
+      setTimeout(function () { el.classList.remove('rv', 'rv--in', 'rv--soft'); el.style.transitionDelay = ''; }, 900 + i * 80);
+    })(hero[h], h);
+  }
 })();
 </script>
 </body>

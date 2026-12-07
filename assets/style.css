@@ -303,3 +303,12 @@ section[id],.shead,.wgrid,.case,.faq__item,.svc__row,.brief{scroll-margin-top:11
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- entrance motion ---------- */
+.rv{opacity:0;transform:translate3d(0,20px,0);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.rv--in{opacity:1;transform:translate3d(0,0,0)}
+.rv--soft{transform:translate3d(0,10px,0) scale(.985)}
+@media (prefers-reduced-motion:reduce){
+  .rv,.rv--soft{opacity:1!important;transform:none!important;transition:none!important}
+}
