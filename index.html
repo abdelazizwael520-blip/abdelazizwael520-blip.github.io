@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body id="top">
 
@@ -703,22 +703,8 @@
   var nav = document.getElementById('nav');
   var burger = document.getElementById('burger');
   var links = document.getElementById('navlinks');
-  var zones = [
-    { el: document.querySelector('.about__card'), bg: '#b30b18' },
-    { el: document.querySelector('.method__card'), bg: '#14130f' },
-    { el: document.querySelector('.cta__card'), bg: '#14130f' }
-  ].filter(function (z) { return z.el; });
-  var navBg = function () {
-    var band = 62, bg = '#f4f2ec';
-    for (var i = 0; i < zones.length; i++) {
-      var r = zones[i].el.getBoundingClientRect();
-      if (r.top <= band && r.bottom >= band) bg = zones[i].bg;
-    }
-    document.documentElement.style.setProperty('--nav-bg', bg);
-  };
   var onScroll = function () {
     nav.classList.toggle('is-stuck', window.scrollY > 40);
-    navBg();
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
