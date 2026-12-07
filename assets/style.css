@@ -82,7 +82,7 @@ section{padding-block:var(--pad)}
   text-align:start;max-width:24ch}
 .quote__line{display:block}
 .quote__q em{font-style:normal;color:var(--red)}
-.quote__mk{background:var(--lime);border-radius:10px;padding:0 .1em;
+.quote__mk{background:var(--lime);border-radius:12px;padding:0 .06em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (max-width:640px){
   .quote{padding-block:clamp(38px,9vw,58px)}
