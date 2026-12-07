@@ -72,6 +72,23 @@ section{padding-block:var(--pad)}
 
 .squiggle{color:var(--red);pointer-events:none}
 
+/* ---------- statement ---------- */
+.quote{padding-block:clamp(46px,6.2vw,100px);border-block-start:1px solid var(--line)}
+.quote .wrap{display:grid;gap:clamp(16px,2.2vw,30px)}
+.quote__by{display:flex;align-items:center;gap:12px;font-size:clamp(11px,1.05vw,13px);font-weight:800;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.quote__by::before{content:"";width:30px;height:2px;background:var(--red);flex:0 0 auto}
+.quote__q{font-size:clamp(40px,7.2vw,110px);font-weight:800;line-height:.96;letter-spacing:-.03em;
+  text-align:start;max-width:24ch}
+.quote__line{display:block}
+.quote__q em{font-style:normal;color:var(--red)}
+.quote__mk{background:var(--lime);border-radius:10px;padding:0 .1em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:640px){
+  .quote{padding-block:clamp(38px,9vw,58px)}
+  .quote__q{font-size:clamp(33px,10.4vw,50px);line-height:1.02;letter-spacing:-.02em;max-width:none}
+}
+
 /* ---------- nav ---------- */
 .nav{position:fixed;inset-block-start:16px;inset-inline:0;z-index:80;display:flex;justify-content:center;pointer-events:none}
 /* soft scrim so headings fade out under the floating pill instead of being sliced by it */

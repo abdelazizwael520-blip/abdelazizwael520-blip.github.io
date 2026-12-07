@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 </head>
 <body id="top">
 
@@ -213,6 +213,17 @@
       </a>
     </div>
     </div>
+  </div>
+</section>
+
+
+<section class="quote" aria-labelledby="quoteQ">
+  <div class="wrap">
+    <p class="quote__by rv">David Ogilvy</p>
+    <blockquote class="quote__q" id="quoteQ" dir="ltr">
+      <span class="quote__line rv">If it doesn't <em>sell</em>,</span>
+      <span class="quote__line rv">it's not <span class="quote__mk">creative.</span></span>
+    </blockquote>
   </div>
 </section>
 
@@ -589,7 +600,8 @@
     ['.about__card > *', 60],
     ['.method__card > *', 60],
     ['.cta__card > *', 60],
-    ['.gal img', 30]
+    ['.gal img', 30],
+    ['.quote__by, .quote__line', 90]
   ];
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -670,7 +682,7 @@
   <button class="lb__nav lb__nav--n" id="lbNext" type="button" aria-label="الصورة الجاية">‹</button>
 </div>
 
-<script src="data/projects.js?v=15"></script>
+<script src="data/projects.js?v=16"></script>
 <script>
 /* works: filtering, and the project viewer */
 (function () {
@@ -709,7 +721,7 @@
     }).join('');
     grid.innerHTML = PROJECTS.map(function (p) {
       var fan = (p.imgs || []).slice(0, 3).map(function (im, i) {
-        return '<span class="fan__i fan__i--' + (i + 1) + '"><img src="' + esc(im.src) + '" alt="" loading="lazy" decoding="async"></span>';
+        return '<span class="fan__i fan__i--' + (i + 1) + '"><img src="' + esc(im.thumb || im.src) + '" alt="" loading="lazy" decoding="async"></span>';
       }).join('');
       return '<a class="wcard" href="#' + esc(p.id) + '" data-cat="' + esc(p.cat) + '" data-project="' + esc(p.id) + '">' +
         '<span class="wcard__fan" aria-hidden="true">' + fan + '</span>' +
@@ -800,7 +812,7 @@
     lbList = p.imgs.slice();
     gallery.innerHTML = p.imgs.map(function (im, i) {
       return '<figure class="pv__fig" data-i="' + i + '" style="--gd:' + Math.min(i * 40, 520) + 'ms">' +
-        '<img src="' + im.src + '" alt="' + esc(im.alt) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<img src="' + esc(im.mid || im.src) + '" alt="' + esc(im.alt) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' +
         (im.cap ? '<figcaption>' + esc(im.cap) + '</figcaption>' : '') + '</figure>';
     }).join('');
     pv.classList.add('is-open');
