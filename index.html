@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عبدالعزيز وائل — مصمم جرافيك</title>
-<meta name="description" content="أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. أشتغل مع علامات في مصر وخارجها، من الفكرة والتصميم لحد الملف الجاهز للنشر.">
-<meta name="theme-color" content="#fdfcf9">
+<meta name="description" content="أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. من الفكرة والتصميم لحد الملف الجاهز للنشر.">
+<meta name="theme-color" content="#f4f2ec">
 <meta property="og:type" content="website">
 <meta property="og:title" content="عبدالعزيز وائل — مصمم جرافيك">
-<meta property="og:description" content="أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. أشتغل مع علامات في مصر وخارجها، من الفكرة والتصميم لحد الملف الجاهز للنشر.">
+<meta property="og:description" content="أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. من الفكرة والتصميم لحد الملف الجاهز للنشر.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:locale" content="ar_EG">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -16,220 +16,782 @@
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body id="top">
 
-<div class="bar">
-  <a class="bar__name" href="#top">عبدالعزيز وائل</a>
-  <a class="bar__cta" href="#contact">للتواصل</a>
-</div>
-
-<header class="hero" id="top">
-  <div class="hero__text">
-    <div class="hero__top"><span class="lbl">PORTFOLIO — 2026</span></div>
-    <div class="hero__mid">
-      <h1 class="hero__name">عبدالعزيز وائل</h1>
-      <div class="hero__en"><span>Abdelaziz Wael</span></div>
+<nav class="nav" id="nav" aria-label="التنقل">
+  <div class="nav__pill">
+    <a class="nav__logo" href="#top" aria-label="عبدالعزيز وائل — الرئيسية">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2v17.6M3.2 12h17.6M6.1 6.1l11.8 11.8M17.9 6.1L6.1 17.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </a>
+    <div class="nav__links" id="navlinks">
+      <a href="#top" class="is-on">الرئيسية</a>
+      <a href="#work">الأعمال</a>
+      <a href="#services">الخدمات</a>
+      <a href="#about">عني</a>
+      <a href="#faq">الأسئلة</a>
     </div>
-    <div class="hero__bottom">
-      <div class="hero__role">مصمم جرافيك<span class="lbl">GRAPHIC DESIGNER</span></div>
-      <a class="hero__cta" href="#contact">راسلني<span class="lbl">EMAIL ME</span></a>
+    <a class="nav__cta" href="#contact">ابعت بريف<span class="nav__circ" aria-hidden="true">↗</span></a>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="القائمة">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="chip"><i class="dot" aria-hidden="true"></i>متاح لمشاريع جديدة</span>
+      <h1 class="hero__h">من الفكرة<br>لحد <mark class="hl">النشر.</mark></h1>
+      <p class="hero__p">أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#work"><span>شوف الأعمال</span><i class="btn__circ" aria-hidden="true">←</i></a>
+        <a class="link" href="#services">اللي بعمله <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <svg class="squiggle squiggle--hero" viewBox="0 0 420 150" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+        <path d="M4 96c58-52 96 30 152 4 46-21 52-72 106-62 44 8 44 60 90 44 26-9 44-34 64-52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="portrait">
+        <img src="assets/portrait.png" alt="بورتريه لعبدالعزيز وائل ببدلة وقهوة باردة" width="1024" height="1024" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hang" aria-hidden="true">
+        <span class="hang__cord"></span>
+        <span class="hang__tile"><svg viewBox="0 0 24 24"><path d="M12 3.2v17.6M3.2 12h17.6M6.1 6.1l11.8 11.8M17.9 6.1L6.1 17.9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+      </div>
     </div>
   </div>
-  <div class="hero__media"><img src="assets/img/p01.jpg" alt="إعلان طقم الأسنان الشامل بكيس منتجات وصف منتجات على خلفية زرقاء" width="1024" height="1024" decoding="async"></div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <img src="assets/img/sm/p01.jpg" alt="" width="520" height="520" loading="eager" decoding="async">
+      <img src="assets/img/sm/p27.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p13.jpg" alt="" width="520" height="356" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p31.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p23.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p38.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p19.jpg" alt="" width="520" height="650" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p34.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p01.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p27.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p13.jpg" alt="" width="520" height="356" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p31.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p23.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p38.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p19.jpg" alt="" width="520" height="650" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p34.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="wrap clients">
+    <span class="clients__lbl">اشتغلت مع</span>
+    <ul class="clients__row">
+      <li>DentLeen</li><li>Human Tanks</li><li>Adham Fit</li><li>2M</li><li>DICI</li><li>CASA</li><li>ALEZZ</li><li>Lumière</li><li>FOR EVER</li><li>بن العابد</li>
+    </ul>
+  </div>
 </header>
-
-<main>
-
-  <section class="sec bio" id="bio">
-    <div class="wrap">
-      <span class="lbl sec__lbl">BIO</span>
-      <div class="bio__grid">
-        <div class="bio__text">
-          <h2>أنا مصمم جرافيك مستقل.</h2>
-          <p>أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. أشتغل من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
-          <p>أغلب شغلي مع DentLeen، مستلزمات طب الأسنان: حملات سوشيال، باكدجات وعروض، واجهة المتجر، وفيديوهات المنتج. واشتغلت كمان مع علامات مكملات ولياقة، ساعات، عطور، ومتاجر منتجات.</p>
-        </div>
-        <figure class="bio__media"><img src="assets/img/p27.jpg" alt="ساعة DICI بميناء أخضر وسوار ذهبي على خلفية دافئة" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="lbl"><i class="mark" aria-hidden="true"></i>أعمال مختارة</span>
+        <h2 class="h2">شغل حقيقي<br>لعلامات حقيقية.</h2>
+      </div>
+      <div class="shead__side">
+        <p>عشرة أقسام من الشغل: حملات، واجهات متاجر، فيديو منتجات، وهويات. كل قسم بصوره ووصفه زي ما اتعمل، والتمارين مكتوب عليها تمارين.</p>
+        <a class="link" href="#details">التفاصيل الكاملة <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-  </section>
-
-  <section class="sec bg" id="about">
-    <div class="wrap">
-      <span class="lbl sec__lbl">BACKGROUND &amp; EXPERTISE</span>
-      <div class="bg__grid">
-        <div class="bg__cols">
-          <div class="bg__col">
-            <h3>الخلفية</h3>
-            <ul class="timeline"><li><b>DentLeen — مستلزمات طب الأسنان</b><span>حملات سوشيال، باكدجات وعروض، واجهة متجر، فيديو منتجات</span></li><li><b>Human Tanks، Adham Fit، 2M — مكملات ولياقة</b><span>حملات وإعلانات منتج</span></li><li><b>DICI، CASA — ساعات</b><span>لقطات منتج وإعلانات سعر</span></li><li><b>ALEZZ — عطور</b><span>لقطة منتج وعرض تخفيضات</span></li><li><b>Lumière، FOR EVER، بن العابد — متاجر ومنتجات</b><span>إعلانات منتج وحملات</span></li><li><b>عيادة بيطرية، أكاديمية قرآنك</b><span>هوية ومنشورات سوشيال</span></li></ul>
-          </div>
-          <div class="bg__col">
-            <h3>الخبرات</h3>
-            <ul class="expertise"><li>حملات سوشيال ميديا</li><li>هويات بصرية</li><li>واجهات متاجر وصفحات هبوط</li><li>إعلانات منتج وتايبوجرافي عربي</li><li>فيديو منتجات قصير</li><li>ملفات جاهزة للنشر والطباعة</li></ul>
+    <div class="wgrid">
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p01.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p02.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p03.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">DentLeen</span>
+          <h3 class="wcard__t">حملات السوشيال</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">12 تصميم</span>
+            <a class="circ" href="#case-1" aria-label="تفاصيل حملات السوشيال">↗</a>
           </div>
         </div>
-        <figure class="bg__media"><img src="assets/img/p31.jpg" alt="زجاجة عطر ALEZZ على خلفية نبيتي بشرائط ذهبية" width="1024" height="1024" loading="lazy" decoding="async"></figure>
-      </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p13.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p15.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p16.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">DentLeen</span>
+          <h3 class="wcard__t">واجهات وصفحات</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">3 شاشات</span>
+            <a class="circ" href="#case-2" aria-label="تفاصيل واجهات وصفحات">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p19.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p21.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p22.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">DentLeen</span>
+          <h3 class="wcard__t">فيديو المنتجات</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">فيديوهان</span>
+            <a class="circ" href="#case-3" aria-label="تفاصيل فيديو المنتجات">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p23.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p24.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p25.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">Human Tanks، Adham Fit، 2M</span>
+          <h3 class="wcard__t">اللياقة والمكملات</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">4 حملات</span>
+            <a class="circ" href="#case-4" aria-label="تفاصيل اللياقة والمكملات">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p27.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p28.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p29.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">DICI، CASA</span>
+          <h3 class="wcard__t">الساعات</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">4 تصاميم</span>
+            <a class="circ" href="#case-5" aria-label="تفاصيل الساعات">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p31.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p32.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">ALEZZ</span>
+          <h3 class="wcard__t">العطور</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">تصميمان</span>
+            <a class="circ" href="#case-6" aria-label="تفاصيل العطور">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p33.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p34.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p35.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">عيادة بيطرية</span>
+          <h3 class="wcard__t">العيادة البيطرية</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">3 تصاميم</span>
+            <a class="circ" href="#case-7" aria-label="تفاصيل العيادة البيطرية">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p36.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p37.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">أكاديمية قرآنك</span>
+          <h3 class="wcard__t">أكاديمية قرآنك</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">منشوران</span>
+            <a class="circ" href="#case-8" aria-label="تفاصيل أكاديمية قرآنك">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p38.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p39.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p40.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag">Lumière، FOR EVER، بن العابد</span>
+          <h3 class="wcard__t">منتجات ومتاجر</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">6 تصاميم</span>
+            <a class="circ" href="#case-9" aria-label="تفاصيل منتجات ومتاجر">↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="wcard__fan">
+          <span class="fan__i fan__i--1"><img src="assets/img/sm/p44.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--2"><img src="assets/img/sm/p45.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+          <span class="fan__i fan__i--3"><img src="assets/img/sm/p46.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="wcard__panel">
+          <span class="wcard__tag is-practice">تمارين — بدون عميل</span>
+          <h3 class="wcard__t">تمارين وإعادة تصميم</h3>
+          <div class="wcard__foot">
+            <span class="wcard__meta">5 تصاميم</span>
+            <a class="circ" href="#case-10" aria-label="تفاصيل تمارين وإعادة تصميم">↗</a>
+          </div>
+        </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec work" id="work">
-    <div class="wrap">
-      <span class="lbl sec__lbl">WORK</span>
-      <article class="case" id="case-1">
-        <div class="case__head">
-          <span class="lbl">01 / Social campaign design</span>
-          <h2 class="case__t">حملات السوشيال</h2>
+<section class="details" id="details">
+  <div class="wrap">
+    <div class="dhead">
+      <span class="lbl"><i class="mark" aria-hidden="true"></i>التفاصيل</span>
+      <p>كل قسم بصوره ووصفه. الأسماء اللي جنب كل قسم هي أسماء العملاء، والتمارين مكتوب عليها إنها تمارين.</p>
+    </div>
+    <article class="case" id="case-1">
+      <header class="case__head">
+        <span class="case__num">01</span>
+        <div class="case__body">
+          <span class="case__en">SOCIAL CAMPAIGN</span>
+          <h3 class="case__t">حملات السوشيال</h3>
           <p class="case__d">حملات لمستلزمات طب الأسنان: باكدجات وعروض، إعلانات منتج بسعر، وحملات تايبوجرافي عربي على خلفيات داكنة.</p>
-          <p class="case__foot">لصالح DentLeen · 12 تصميم — باكدجات وعروض وإعلانات منتج</p>
         </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p01.jpg" alt="إعلان طقم الأسنان الشامل بكيس منتجات وصف منتجات على خلفية زرقاء" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p02.jpg" alt="إعلان باكدج من خمسة منتجات بقائمة محتويات وشارة دائرية" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>الباكدج الشامل</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p03.jpg" alt="إعلان باكدج مجاني ببوكس كحلي وخانات تاج" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>باكدج مجاني ليك ولخمسة</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p04.jpg" alt="إعلان عرض كومبو: أنبوب D-Seal وعبوة MTA مع السعر" width="1080" height="1350" loading="lazy" decoding="async"></div><figcaption>عرض كومبو: D-Seal + MTA</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p05.jpg" alt="إعلان مقارنة بين أحجام D-Seal 4 و12 و20 جرام" width="1080" height="1080" loading="lazy" decoding="async"></div><figcaption>أنهي حجم يناسب عيادتك؟</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p06.jpg" alt="إعلان MTA بأسنان ثلاثية الأبعاد على خلفية تركوازية" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>MTA الأمل الجديد</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p07.jpg" alt="إعلان صبغة CDD على خلفية كحلي بعنوان عربي" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>اكتشف التسوس بدقة</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p08.jpg" alt="إعلان SDF على تدرج تركوازي بشارة صفراء للطلب" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>قطرة واحدة لايقاف التسوس</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p09.jpg" alt="إعلان EDTA بيد بقفاز طبي ممسكة سرنجة على خلفية بنقش سداسي" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>اللي بتدور عليه.. هنا</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p10.jpg" alt="إعلان Etch-Len على خلفية كحلية بشعار بارز" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>حفر دقيق — Etch-Len</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p11.jpg" alt="إعلان D-Seal على خلفية كحلية بنقش هندسي وسرنجة 12 جرام" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>دقة في علاج الجذور</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p12.jpg" alt="إعلان نظام إزالة التصبغات بسرنجتين على خلفية كحلية" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إزالة التصبغات بدقة</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-2">
-        <div class="case__head">
-          <span class="lbl">02 / Store interface &amp; landing page</span>
-          <h2 class="case__t">واجهات وصفحات</h2>
-          <p class="case__d">متجر إلكتروني كامل وصفحة هبوط، واجهة عربية من اليمين لليسار.</p>
-          <p class="case__foot">لصالح DentLeen · 3 شاشات — واجهة متجر وصفحة هبوط</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p13.jpg" alt="الصفحة الرئيسية للمتجر: عنوان رئيسي وأزرار تصفح المنتجات والتواصل" width="1366" height="1000" decoding="async"><img src="assets/img/p14.jpg" alt="نسخة بديلة من الصفحة الرئيسية للمتجر" width="1366" height="800" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p15.jpg" alt="شبكة بطاقات منتجات مع السعر وزر إضافة للسلة" width="1366" height="900" loading="lazy" decoding="async"><img src="assets/img/p16.jpg" alt="صفحة قائمة المنتجات بشبكة صور مصغرة" width="759" height="1500" loading="lazy" decoding="async"></div><figcaption>صفحة المنتجات</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p17.jpg" alt="صفحة الهبوط: الهيرو بمنتجات حشو العصب والتجميل" width="1366" height="900" loading="lazy" decoding="async"><img src="assets/img/p18.jpg" alt="قسم طويل في صفحة الهبوط: أقسام المنتجات والأسئلة الشائعة" width="830" height="1500" loading="lazy" decoding="async"></div><figcaption>صفحة هبوط للعيادات</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-3">
-        <div class="case__head">
-          <span class="lbl">03 / Product video</span>
-          <h2 class="case__t">فيديو المنتجات</h2>
-          <p class="case__d">فيديوهات منتج بصوت عربي وكابشن متزامن مع الكلام كلمة بكلمة.</p>
-          <p class="case__foot">لصالح DentLeen · فيديوهان — مونتاج وإخراج</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p19.jpg" alt="كادر من فيديو SDF وMTA Putty مع كابشن على الشاشة" width="1080" height="1350" decoding="async"><img src="assets/img/p20.jpg" alt="كادر من الفيديو: اطلبهم من موقعنا الجديد" width="1080" height="1350" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p21.jpg" alt="كادر من ريل أحجام D-Seal مع كابشن على الشاشة" width="1080" height="1080" loading="lazy" decoding="async"><img src="assets/img/p22.jpg" alt="كادر من الريل: اطلبه من موقعنا الجديد مع رابط الموقع" width="1080" height="1080" loading="lazy" decoding="async"></div><figcaption>ريل أحجام D-Seal</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-4">
-        <div class="case__head">
-          <span class="lbl">04 / Fitness &amp; supplements</span>
-          <h2 class="case__t">اللياقة والمكملات</h2>
-          <p class="case__d">إعلانات لعلامات لياقة ومكملات، بنفس الأسلوب: صورة قوية وتايبوجرافي كبير.</p>
-          <p class="case__foot">4 حملات — Human Tanks، Adham Fit، 2M</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p23.jpg" alt="إعلان Human Tanks بعنوان Unleash the Beast وصورة لاعب" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p24.jpg" alt="إعلان Human Tanks بعنوان Small Steps Big Results" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>Small Steps, Big Results</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p25.jpg" alt="إعلان Adham Fit بلاعب على بنش تمرين وخلفية بنفسجية" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>أنت و عمالك</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p26.jpg" alt="إعلان 2M بروتين بعنوان قوة مزدوجة طاقة فائقة" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>قوة مزدوجة، طاقة فائقة</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-5">
-        <div class="case__head">
-          <span class="lbl">05 / Watch campaigns</span>
-          <h2 class="case__t">الساعات</h2>
-          <p class="case__d">تصوير منتج وإعلانات سعر لساعات، من اللقطة القريبة لحد إعلان السعر الكامل.</p>
-          <p class="case__foot">4 تصاميم — DICI، CASA</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p27.jpg" alt="ساعة DICI بميناء أخضر وسوار ذهبي على خلفية دافئة" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p28.jpg" alt="لقطة ماكرو لميناء ساعة DICI الأخضر" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>لقطة ماكرو على الميناء</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p29.jpg" alt="إعلان سعر عربي لساعة DICI بخلفية خضراء" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إعلان سعر عربي</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p30.jpg" alt="إعلان CASA بعنوان Time is Money على خلفية حمراء" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>Time is Money</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-6">
-        <div class="case__head">
-          <span class="lbl">06 / Perfume</span>
-          <h2 class="case__t">العطور</h2>
-          <p class="case__d">صورة منتج وإعلان عرض لعطر، بنفس اللون والشرائط الذهبية.</p>
-          <p class="case__foot">لصالح ALEZZ · تصميمان — ALEZZ</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p31.jpg" alt="زجاجة عطر ALEZZ على خلفية نبيتي بشرائط ذهبية" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p32.jpg" alt="إعلان عرض ALEZZ بقوس ذهبي وأرقام خصم 30% و50%" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>عرض Super Sale</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-7">
-        <div class="case__head">
-          <span class="lbl">07 / Veterinary clinic</span>
-          <h2 class="case__t">العيادة البيطرية</h2>
-          <p class="case__d">هوية بصرية ومنشورات لعيادة بيطرية، من المشهد ثلاثي الأبعاد لحد مجموعة المنشورات.</p>
-          <p class="case__foot">عيادة بيطرية · 3 تصاميم — هوية ومنشورات</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p33.jpg" alt="مشهد ثلاثي الأبعاد لأدوات عيادة بيطرية على خلفية بنفسجية" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p34.jpg" alt="شبكة من ستة منشورات لعيادة بيطرية" width="1080" height="1080" loading="lazy" decoding="async"></div><figcaption>مجموعة منشورات</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p35.jpg" alt="إعلان عيادة بيطرية بصورة قطة وكلب على خلفية زرقاء" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>نهتم بكل أفراد عائلتك</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-8">
-        <div class="case__head">
-          <span class="lbl">08 / Qur&#x27;an academy</span>
-          <h2 class="case__t">أكاديمية قرآنك</h2>
-          <p class="case__d">سلسلة منشورات لأكاديمية تحفيظ قرآن، بنفس التكوين والنصوص.</p>
-          <p class="case__foot">أكاديمية قرآنك · منشوران — أكاديمية قرآنك</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p36.jpg" alt="منشور أكاديمية قرآنك بصورة طفل يقرأ وخلفية داكنة" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p37.jpg" alt="منشور أكاديمية قرآنك بصورة طفل وجهاز لوحي وخلفية كحلي" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>تعلموا القرآن في أي وقت</figcaption></figure></div>
-        </div>
-      </article>
-      <article class="case" id="case-9">
-        <div class="case__head">
-          <span class="lbl">09 / Products &amp; retail</span>
-          <h2 class="case__t">منتجات ومتاجر</h2>
-          <p class="case__d">إعلانات منتجات لعلامات مختلفة: أجهزة مطبخ، شنط، ملابس، وقهوة.</p>
-          <p class="case__foot">6 تصاميم — Lumière، FOR EVER، بن العابد</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p38.jpg" alt="إعلان غلاية مياه على خلفية زرقاء بعرض 50%" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p39.jpg" alt="إعلان غلاية داخل مطبخ مع بطاقات عرض" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>نفس المنتج داخل مطبخ</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p40.jpg" alt="شنطة Lumière على خلفية بيج مع نصوص عربية" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>شنطة Lumière</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p41.jpg" alt="إعلان Lumière بصورة موديل تحمل الشنطة" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إعلان بالموديل</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p42.jpg" alt="إعلان تيشيرتات FOR EVER بلونين مع المواصفات" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>تيشيرتات FOR EVER</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p43.jpg" alt="إعلان بن العابد بكوب قهوة وحبوب على خلفية دافئة" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>بن العابد</figcaption></figure></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="practice" id="practice">
-    <div class="wrap">
-      <article class="case case--practice" id="case-10">
-        <div class="case__head">
-          <span class="lbl">10 / Practice &amp; redesign</span>
-          <h2 class="case__t">تمارين وإعادة تصميم</h2>
-          <p class="case__d">تصميمات عملتها كتدريب، أعدت تصميمها من أعمال وجدتها على الإنترنت. مش شغل عميل، ومفيش عليها اسم أي براند.</p>
-          <p class="case__foot">تمارين — بدون عميل · 5 تصاميم تدريبية</p>
-        </div>
-        <div class="case__media">
-          <figure class="case__hero"><div class="stack"><img src="assets/img/p44.jpg" alt="إعادة تصميم إعلان Dymatize ISO100 بعبوة على خلفية بيضاء" width="1024" height="1024" decoding="async"></div></figure>
-          <div class="case__grid"><figure class="cell"><div class="stack"><img src="assets/img/p45.jpg" alt="إعادة تصميم إعلان MuscleRaw بثلاث عبوات على أحمر" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إعادة تصميم MuscleRaw</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p46.jpg" alt="إعادة تصميم إعلان ساعة Rivex على تدرج أزرق" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إعادة تصميم Rivex</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p47.jpg" alt="إعادة تصميم إعلان Glashütte بميناء أخضر على جلد" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>إعادة تصميم Glashütte</figcaption></figure><figure class="cell"><div class="stack"><img src="assets/img/p48.jpg" alt="مشروع عطر ELEVATION: تايبوجرافي فوق صورة زجاجة" width="1024" height="1024" loading="lazy" decoding="async"></div><figcaption>مشروع عطر ELEVATION</figcaption></figure></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <footer class="sec contact" id="contact">
-    <div class="wrap">
-      <span class="lbl sec__lbl">CONTACT</span>
-      <div class="contact__grid">
-        <div class="contact__text">
-          <h2 class="contact__t">اشتغل معايا</h2>
-          <p class="contact__note">متاح لمشاريع جديدة</p>
-          <div class="rows"><div class="row"><dt>العنوان</dt><dd>مصر</dd></div><div class="row"><dt>الهاتف</dt><dd>[رقم الهاتف]</dd></div><div class="row"><dt>الإيميل</dt><dd>[البريد الإلكتروني]</dd></div></div>
-        </div>
-        <figure class="contact__media"><img src="assets/img/p12.jpg" alt="إعلان نظام إزالة التصبغات بسرنجتين على خلفية كحلية" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <p class="case__foot">لصالح DentLeen · 12 تصميم — باكدجات وعروض وإعلانات منتج</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p01.jpg" srcset="assets/img/sm/p01.jpg 520w, assets/img/p01.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="إعلان طقم الأسنان الشامل بكيس منتجات وصف منتجات على خلفية زرقاء" width="1024" height="1024" loading="eager" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p02.jpg" srcset="assets/img/sm/p02.jpg 520w, assets/img/p02.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان باكدج من خمسة منتجات بقائمة محتويات وشارة دائرية" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>الباكدج الشامل</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p03.jpg" srcset="assets/img/sm/p03.jpg 520w, assets/img/p03.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان باكدج مجاني ببوكس كحلي وخانات تاج" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>باكدج مجاني ليك ولخمسة</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p04.jpg" srcset="assets/img/sm/p04.jpg 520w, assets/img/p04.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان عرض كومبو: أنبوب D-Seal وعبوة MTA مع السعر" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>عرض كومبو: D-Seal + MTA</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p05.jpg" srcset="assets/img/sm/p05.jpg 520w, assets/img/p05.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان مقارنة بين أحجام D-Seal 4 و12 و20 جرام" width="1080" height="1080" loading="lazy" decoding="async"><figcaption>أنهي حجم يناسب عيادتك؟</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p06.jpg" srcset="assets/img/sm/p06.jpg 520w, assets/img/p06.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان MTA بأسنان ثلاثية الأبعاد على خلفية تركوازية" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>MTA الأمل الجديد</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p07.jpg" srcset="assets/img/sm/p07.jpg 520w, assets/img/p07.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان صبغة CDD على خلفية كحلي بعنوان عربي" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>اكتشف التسوس بدقة</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p08.jpg" srcset="assets/img/sm/p08.jpg 520w, assets/img/p08.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان SDF على تدرج تركوازي بشارة صفراء للطلب" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>قطرة واحدة لايقاف التسوس</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p09.jpg" srcset="assets/img/sm/p09.jpg 520w, assets/img/p09.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان EDTA بيد بقفاز طبي ممسكة سرنجة على خلفية بنقش سداسي" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>اللي بتدور عليه.. هنا</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p10.jpg" srcset="assets/img/sm/p10.jpg 520w, assets/img/p10.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان Etch-Len على خلفية كحلية بشعار بارز" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>حفر دقيق — Etch-Len</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p11.jpg" srcset="assets/img/sm/p11.jpg 520w, assets/img/p11.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان D-Seal على خلفية كحلية بنقش هندسي وسرنجة 12 جرام" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>دقة في علاج الجذور</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p12.jpg" srcset="assets/img/sm/p12.jpg 520w, assets/img/p12.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان نظام إزالة التصبغات بسرنجتين على خلفية كحلية" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إزالة التصبغات بدقة</figcaption></figure>
       </div>
-      <p class="credit">أعمال العملاء معروضة هنا باسم العميل. قسم التمارين تصميمات تدريبية أعدت تصميمها من أعمال وجدتها على الإنترنت، من غير عميل.</p>
-      <p class="credit credit--upd">آخر تحديث: ديسمبر 2026</p>
+    </article>
+    <article class="case" id="case-2">
+      <header class="case__head">
+        <span class="case__num">02</span>
+        <div class="case__body">
+          <span class="case__en">STORE INTERFACE</span>
+          <h3 class="case__t">واجهات وصفحات</h3>
+          <p class="case__d">متجر إلكتروني كامل وصفحة هبوط، واجهة عربية من اليمين لليسار.</p>
+        </div>
+        <p class="case__foot">لصالح DentLeen · 3 شاشات — واجهة متجر وصفحة هبوط</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p13.jpg" srcset="assets/img/sm/p13.jpg 520w, assets/img/p13.jpg 1366w" sizes="(max-width:720px) 92vw, 62vw" alt="الصفحة الرئيسية للمتجر: عنوان رئيسي وأزرار تصفح المنتجات والتواصل" width="1366" height="1000" loading="lazy" decoding="async"></figure>
+        <figure class="gal__lead gal__lead--alt"><img src="assets/img/p14.jpg" srcset="assets/img/sm/p14.jpg 520w, assets/img/p14.jpg 1366w" sizes="(max-width:720px) 92vw, 30vw" alt="نسخة بديلة من الصفحة الرئيسية للمتجر" width="1366" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell gal__cell--wide"><img src="assets/img/p15.jpg" srcset="assets/img/sm/p15.jpg 520w, assets/img/p15.jpg 1366w" sizes="(max-width:720px) 92vw, 30vw" alt="شبكة بطاقات منتجات مع السعر وزر إضافة للسلة" width="1366" height="900" loading="lazy" decoding="async"><img src="assets/img/p16.jpg" srcset="assets/img/sm/p16.jpg 520w, assets/img/p16.jpg 759w" sizes="(max-width:720px) 92vw, 30vw" alt="صفحة قائمة المنتجات بشبكة صور مصغرة" width="759" height="1500" loading="lazy" decoding="async"><figcaption>صفحة المنتجات</figcaption></figure>
+        <figure class="gal__cell gal__cell--wide"><img src="assets/img/p17.jpg" srcset="assets/img/sm/p17.jpg 520w, assets/img/p17.jpg 1366w" sizes="(max-width:720px) 92vw, 30vw" alt="صفحة الهبوط: الهيرو بمنتجات حشو العصب والتجميل" width="1366" height="900" loading="lazy" decoding="async"><img src="assets/img/p18.jpg" srcset="assets/img/sm/p18.jpg 520w, assets/img/p18.jpg 830w" sizes="(max-width:720px) 92vw, 30vw" alt="قسم طويل في صفحة الهبوط: أقسام المنتجات والأسئلة الشائعة" width="830" height="1500" loading="lazy" decoding="async"><figcaption>صفحة هبوط للعيادات</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-3">
+      <header class="case__head">
+        <span class="case__num">03</span>
+        <div class="case__body">
+          <span class="case__en">PRODUCT VIDEO</span>
+          <h3 class="case__t">فيديو المنتجات</h3>
+          <p class="case__d">فيديوهات منتج بصوت عربي وكابشن متزامن مع الكلام كلمة بكلمة.</p>
+        </div>
+        <p class="case__foot">لصالح DentLeen · فيديوهان — مونتاج وإخراج</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p19.jpg" srcset="assets/img/sm/p19.jpg 520w, assets/img/p19.jpg 1080w" sizes="(max-width:720px) 92vw, 62vw" alt="كادر من فيديو SDF وMTA Putty مع كابشن على الشاشة" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+        <figure class="gal__lead gal__lead--alt"><img src="assets/img/p20.jpg" srcset="assets/img/sm/p20.jpg 520w, assets/img/p20.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="كادر من الفيديو: اطلبهم من موقعنا الجديد" width="1080" height="1350" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell gal__cell--wide"><img src="assets/img/p21.jpg" srcset="assets/img/sm/p21.jpg 520w, assets/img/p21.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="كادر من ريل أحجام D-Seal مع كابشن على الشاشة" width="1080" height="1080" loading="lazy" decoding="async"><img src="assets/img/p22.jpg" srcset="assets/img/sm/p22.jpg 520w, assets/img/p22.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="كادر من الريل: اطلبه من موقعنا الجديد مع رابط الموقع" width="1080" height="1080" loading="lazy" decoding="async"><figcaption>ريل أحجام D-Seal</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-4">
+      <header class="case__head">
+        <span class="case__num">04</span>
+        <div class="case__body">
+          <span class="case__en">FITNESS</span>
+          <h3 class="case__t">اللياقة والمكملات</h3>
+          <p class="case__d">إعلانات لعلامات لياقة ومكملات، بنفس الأسلوب: صورة قوية وتايبوجرافي كبير.</p>
+        </div>
+        <p class="case__foot">4 حملات — Human Tanks، Adham Fit، 2M</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p23.jpg" srcset="assets/img/sm/p23.jpg 520w, assets/img/p23.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="إعلان Human Tanks بعنوان Unleash the Beast وصورة لاعب" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p24.jpg" srcset="assets/img/sm/p24.jpg 520w, assets/img/p24.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان Human Tanks بعنوان Small Steps Big Results" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>Small Steps, Big Results</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p25.jpg" srcset="assets/img/sm/p25.jpg 520w, assets/img/p25.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان Adham Fit بلاعب على بنش تمرين وخلفية بنفسجية" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>أنت و عمالك</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p26.jpg" srcset="assets/img/sm/p26.jpg 520w, assets/img/p26.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان 2M بروتين بعنوان قوة مزدوجة طاقة فائقة" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>قوة مزدوجة، طاقة فائقة</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-5">
+      <header class="case__head">
+        <span class="case__num">05</span>
+        <div class="case__body">
+          <span class="case__en">WATCHES</span>
+          <h3 class="case__t">الساعات</h3>
+          <p class="case__d">تصوير منتج وإعلانات سعر لساعات، من اللقطة القريبة لحد إعلان السعر الكامل.</p>
+        </div>
+        <p class="case__foot">4 تصاميم — DICI، CASA</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p27.jpg" srcset="assets/img/sm/p27.jpg 520w, assets/img/p27.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="ساعة DICI بميناء أخضر وسوار ذهبي على خلفية دافئة" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p28.jpg" srcset="assets/img/sm/p28.jpg 520w, assets/img/p28.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="لقطة ماكرو لميناء ساعة DICI الأخضر" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>لقطة ماكرو على الميناء</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p29.jpg" srcset="assets/img/sm/p29.jpg 520w, assets/img/p29.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان سعر عربي لساعة DICI بخلفية خضراء" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إعلان سعر عربي</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p30.jpg" srcset="assets/img/sm/p30.jpg 520w, assets/img/p30.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان CASA بعنوان Time is Money على خلفية حمراء" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>Time is Money</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-6">
+      <header class="case__head">
+        <span class="case__num">06</span>
+        <div class="case__body">
+          <span class="case__en">PERFUME</span>
+          <h3 class="case__t">العطور</h3>
+          <p class="case__d">صورة منتج وإعلان عرض لعطر، بنفس اللون والشرائط الذهبية.</p>
+        </div>
+        <p class="case__foot">لصالح ALEZZ · تصميمان — ALEZZ</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p31.jpg" srcset="assets/img/sm/p31.jpg 520w, assets/img/p31.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="زجاجة عطر ALEZZ على خلفية نبيتي بشرائط ذهبية" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p32.jpg" srcset="assets/img/sm/p32.jpg 520w, assets/img/p32.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان عرض ALEZZ بقوس ذهبي وأرقام خصم 30% و50%" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>عرض Super Sale</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-7">
+      <header class="case__head">
+        <span class="case__num">07</span>
+        <div class="case__body">
+          <span class="case__en">VET CLINIC</span>
+          <h3 class="case__t">العيادة البيطرية</h3>
+          <p class="case__d">هوية بصرية ومنشورات لعيادة بيطرية، من المشهد ثلاثي الأبعاد لحد مجموعة المنشورات.</p>
+        </div>
+        <p class="case__foot">عيادة بيطرية · 3 تصاميم — هوية ومنشورات</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p33.jpg" srcset="assets/img/sm/p33.jpg 520w, assets/img/p33.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="مشهد ثلاثي الأبعاد لأدوات عيادة بيطرية على خلفية بنفسجية" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p34.jpg" srcset="assets/img/sm/p34.jpg 520w, assets/img/p34.jpg 1080w" sizes="(max-width:720px) 92vw, 30vw" alt="شبكة من ستة منشورات لعيادة بيطرية" width="1080" height="1080" loading="lazy" decoding="async"><figcaption>مجموعة منشورات</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p35.jpg" srcset="assets/img/sm/p35.jpg 520w, assets/img/p35.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان عيادة بيطرية بصورة قطة وكلب على خلفية زرقاء" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>نهتم بكل أفراد عائلتك</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-8">
+      <header class="case__head">
+        <span class="case__num">08</span>
+        <div class="case__body">
+          <span class="case__en">QURAN ACADEMY</span>
+          <h3 class="case__t">أكاديمية قرآنك</h3>
+          <p class="case__d">سلسلة منشورات لأكاديمية تحفيظ قرآن، بنفس التكوين والنصوص.</p>
+        </div>
+        <p class="case__foot">أكاديمية قرآنك · منشوران — أكاديمية قرآنك</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p36.jpg" srcset="assets/img/sm/p36.jpg 520w, assets/img/p36.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="منشور أكاديمية قرآنك بصورة طفل يقرأ وخلفية داكنة" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p37.jpg" srcset="assets/img/sm/p37.jpg 520w, assets/img/p37.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="منشور أكاديمية قرآنك بصورة طفل وجهاز لوحي وخلفية كحلي" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>تعلموا القرآن في أي وقت</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-9">
+      <header class="case__head">
+        <span class="case__num">09</span>
+        <div class="case__body">
+          <span class="case__en">PRODUCTS & RETAIL</span>
+          <h3 class="case__t">منتجات ومتاجر</h3>
+          <p class="case__d">إعلانات منتجات لعلامات مختلفة: أجهزة مطبخ، شنط، ملابس، وقهوة.</p>
+        </div>
+        <p class="case__foot">6 تصاميم — Lumière، FOR EVER، بن العابد</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p38.jpg" srcset="assets/img/sm/p38.jpg 520w, assets/img/p38.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="إعلان غلاية مياه على خلفية زرقاء بعرض 50%" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p39.jpg" srcset="assets/img/sm/p39.jpg 520w, assets/img/p39.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان غلاية داخل مطبخ مع بطاقات عرض" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>نفس المنتج داخل مطبخ</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p40.jpg" srcset="assets/img/sm/p40.jpg 520w, assets/img/p40.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="شنطة Lumière على خلفية بيج مع نصوص عربية" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>شنطة Lumière</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p41.jpg" srcset="assets/img/sm/p41.jpg 520w, assets/img/p41.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان Lumière بصورة موديل تحمل الشنطة" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إعلان بالموديل</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p42.jpg" srcset="assets/img/sm/p42.jpg 520w, assets/img/p42.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان تيشيرتات FOR EVER بلونين مع المواصفات" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>تيشيرتات FOR EVER</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p43.jpg" srcset="assets/img/sm/p43.jpg 520w, assets/img/p43.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعلان بن العابد بكوب قهوة وحبوب على خلفية دافئة" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>بن العابد</figcaption></figure>
+      </div>
+    </article>
+    <article class="case" id="case-10">
+      <header class="case__head">
+        <span class="case__num">10</span>
+        <div class="case__body">
+          <span class="case__en">PRACTICE & REDESIGN</span>
+          <h3 class="case__t">تمارين وإعادة تصميم</h3>
+          <p class="case__d">تصميمات عملتها كتدريب، أعدت تصميمها من أعمال وجدتها على الإنترنت. مش شغل عميل، ومفيش عليها اسم أي براند.</p>
+        </div>
+        <p class="case__foot">تمارين — بدون عميل · 5 تصاميم تدريبية</p>
+      </header>
+      <div class="gal">
+        <figure class="gal__lead"><img src="assets/img/p44.jpg" srcset="assets/img/sm/p44.jpg 520w, assets/img/p44.jpg 1024w" sizes="(max-width:720px) 92vw, 62vw" alt="إعادة تصميم إعلان Dymatize ISO100 بعبوة على خلفية بيضاء" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+        <figure class="gal__cell"><img src="assets/img/p45.jpg" srcset="assets/img/sm/p45.jpg 520w, assets/img/p45.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعادة تصميم إعلان MuscleRaw بثلاث عبوات على أحمر" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إعادة تصميم MuscleRaw</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p46.jpg" srcset="assets/img/sm/p46.jpg 520w, assets/img/p46.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعادة تصميم إعلان ساعة Rivex على تدرج أزرق" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إعادة تصميم Rivex</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p47.jpg" srcset="assets/img/sm/p47.jpg 520w, assets/img/p47.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="إعادة تصميم إعلان Glashütte بميناء أخضر على جلد" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>إعادة تصميم Glashütte</figcaption></figure>
+        <figure class="gal__cell"><img src="assets/img/p48.jpg" srcset="assets/img/sm/p48.jpg 520w, assets/img/p48.jpg 1024w" sizes="(max-width:720px) 92vw, 30vw" alt="مشروع عطر ELEVATION: تايبوجرافي فوق صورة زجاجة" width="1024" height="1024" loading="lazy" decoding="async"><figcaption>مشروع عطر ELEVATION</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="lbl"><i class="mark" aria-hidden="true"></i>الخدمات</span>
+        <h2 class="h2">اللي بعمله</h2>
+      </div>
+      <div class="shead__side">
+        <p>ستة أنواع شغل، كلهم بنفس الطريقة: من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
+      </div>
     </div>
-  </footer>
 
-</main>
+    <ol class="svc">
+      <li class="svc__row">
+        <span class="svc__num">01</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>حملات سوشيال ميديا</span></h3>
+          <p class="svc__sub">إعلانات وباكدجات وعروض</p>
+        </div>
+        <div class="svc__side">
+          <p>حملة كاملة من الفكرة للتصميم، بستايل واحد يمشي على كل البوستات.</p>
+          <ul class="tags"><li>إعلان منتج</li><li>باكدج</li><li>عرض سعر</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+      <li class="svc__row">
+        <span class="svc__num">02</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>هويات بصرية</span></h3>
+          <p class="svc__sub">لوجو ونظام بصري</p>
+        </div>
+        <div class="svc__side">
+          <p>لوجو وألوان وخطوط وقوالب منشورات، تخلي العلامة شكل واحد في كل حتة.</p>
+          <ul class="tags"><li>لوجو</li><li>ألوان</li><li>قوالب</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+      <li class="svc__row">
+        <span class="svc__num">03</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>واجهات متاجر وصفحات هبوط</span></h3>
+          <p class="svc__sub">تصميم ويب عربي من اليمين للشمال</p>
+        </div>
+        <div class="svc__side">
+          <p>واجهة متجر أو صفحة هبوط من أول شاشة لآخر زرار، عربي RTL.</p>
+          <ul class="tags"><li>متجر</li><li>لاندنج</li><li>RTL</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+      <li class="svc__row">
+        <span class="svc__num">04</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>إعلانات منتج وتايبوجرافي عربي</span></h3>
+          <p class="svc__sub">صورة منتج نضيفة وسعر واضح</p>
+        </div>
+        <div class="svc__side">
+          <p>إعلانات بتايبوجرافي عربي كبير، وصورة منتج نضيفة، والسعر واضح من أول نظرة.</p>
+          <ul class="tags"><li>تايبوجرافي</li><li>صورة منتج</li><li>سعر</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+      <li class="svc__row">
+        <span class="svc__num">05</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>فيديو منتجات قصير</span></h3>
+          <p class="svc__sub">ريلز وكابشن متزامن</p>
+        </div>
+        <div class="svc__side">
+          <p>فيديو منتج قصير بصوت عربي وكابشن متزامن مع الكلام كلمة بكلمة.</p>
+          <ul class="tags"><li>ريلز</li><li>كابشن</li><li>مونتاج</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+      <li class="svc__row">
+        <span class="svc__num">06</span>
+        <div class="svc__main">
+          <h3 class="svc__t"><span>ملفات جاهزة للنشر والطباعة</span></h3>
+          <p class="svc__sub">تسليم نهائي</p>
+        </div>
+        <div class="svc__side">
+          <p>ملفات بمقاسات صح للسوشيال والطباعة، جاهزة تتنشر من غير تعديل.</p>
+          <ul class="tags"><li>سوشيال</li><li>طباعة</li><li>PDF</li></ul>
+        </div>
+        <span class="svc__arrow" aria-hidden="true">↗</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about__card">
+      <svg class="squiggle squiggle--about" viewBox="0 0 300 120" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+        <path d="M6 12c40 62 96-4 142 26 34 22 60 66 146 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="lbl lbl--cream"><i class="mark mark--cream" aria-hidden="true"></i>عني</span>
+      <h2 class="about__h">أهلاً، أنا<br>عبدالعزيز وائل</h2>
+      <p class="about__role">مصمم جرافيك · مصر</p>
+      <p class="about__p">أصمم إعلانات منتجات، هويات بصرية، واجهات متاجر، صفحات هبوط، وفيديوهات قصيرة. أشتغل من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
+      <p class="about__p">أغلب شغلي مع DentLeen، مستلزمات طب الأسنان: حملات سوشيال، باكدجات وعروض، واجهة المتجر، وفيديوهات المنتج. واشتغلت كمان مع علامات مكملات ولياقة، ساعات، عطور، ومتاجر منتجات.</p>
+      <div class="about__actions">
+        <a class="btn btn--cream" href="#work"><span>شوف الأعمال</span><i class="btn__circ" aria-hidden="true">←</i></a>
+        <a class="link link--cream" href="#faq">الأسئلة الشائعة <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hang hang--about" aria-hidden="true">
+        <span class="hang__cord"></span>
+        <span class="hang__tile hang__tile--cream"><svg viewBox="0 0 24 24"><path d="M12 3.2v17.6M3.2 12h17.6M6.1 6.1l11.8 11.8M17.9 6.1L6.1 17.9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap">
+    <div class="method__card">
+      <span class="lbl lbl--lime"><i class="mark mark--lime" aria-hidden="true"></i>طريقة الشغل</span>
+      <p class="method__q">أشتغل من الفكرة والتصميم لحد الملف الجاهز للنشر.</p>
+      <p class="method__by">عبدالعزيز وائل · مصمم جرافيك</p>
+      <ol class="steps">
+        <li><b>01</b><span>البريف</span><em>نوع الشغل، المنتج، والمقاسات.</em></li>
+        <li><b>02</b><span>التصميم</span><em>مسودات وتعديلات لحد الشكل النهائي.</em></li>
+        <li><b>03</b><span>التسليم</span><em>ملفات جاهزة للنشر والطباعة.</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="faq" id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <span class="lbl"><i class="mark" aria-hidden="true"></i>الأسئلة</span>
+      <h2 class="h2">أسئلة<br>بتتكرر.</h2>
+      <p class="faq__note">مفيش إجابة لسؤالك؟ ابدأ بالبريف اللي تحت، وهتلاقي اللي محتاجه في أول سطرين.</p>
+      <svg class="squiggle squiggle--faq" viewBox="0 0 220 90" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+        <path d="M6 10c14 48 74 22 88 52 6 12 4 20 2 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="acc">
+      <details class="acc__i" open>
+        <summary><span class="acc__n">01</span><span class="acc__q">إيه الملفات اللي بتوصلني في الآخر؟</span><i class="acc__plus" aria-hidden="true"></i></summary>
+        <div class="acc__a"><p>ملفات جاهزة للنشر: مقاسات السوشيال، وملفات الطباعة، والفيديو بصيغته النهائية.</p></div>
+      </details>
+      <details class="acc__i">
+        <summary><span class="acc__n">02</span><span class="acc__q">بتشتغل مع مين؟</span><i class="acc__plus" aria-hidden="true"></i></summary>
+        <div class="acc__a"><p>أغلب الشغل مع DentLeen، مستلزمات طب الأسنان. واشتغلت كمان مع علامات مكملات ولياقة، ساعات، عطور، ومتاجر منتجات.</p></div>
+      </details>
+      <details class="acc__i">
+        <summary><span class="acc__n">03</span><span class="acc__q">التمارين اللي في الأعمال دي إيه؟</span><i class="acc__plus" aria-hidden="true"></i></summary>
+        <div class="acc__a"><p>تصميمات عملتها كتدريب، أعدت تصميمها من أعمال وجدتها على الإنترنت. مش شغل عميل، ومفيش عليها اسم أي براند.</p></div>
+      </details>
+      <details class="acc__i">
+        <summary><span class="acc__n">04</span><span class="acc__q">بتصمم عربي وإنجليزي؟</span><i class="acc__plus" aria-hidden="true"></i></summary>
+        <div class="acc__a"><p>أيوه. التايبوجرافي العربي جزء أساسي من الشغل، والواجهات بتتصمم عربي من اليمين للشمال.</p></div>
+      </details>
+      <details class="acc__i">
+        <summary><span class="acc__n">05</span><span class="acc__q">إزاي نبدأ؟</span><i class="acc__plus" aria-hidden="true"></i></summary>
+        <div class="acc__a"><p>ابدأ بالبريف اللي تحت: نوع الشغل، الحجم، والموعد. البريف بيتجهز هنا في ثانية وبتنسخه زي ما هو.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__card">
+      <span class="cta__chip">مشاريع جديدة</span>
+      <h2 class="cta__h">عندك فكرة؟<br>خلينا <span class="hl hl--lime">ننزلها.</span></h2>
+      <p class="cta__p">ابدأ بالبريف، والباقي بيتظبط في الكلام.</p>
+      <div class="cta__actions">
+        <a class="btn btn--lime" href="#contact"><span>جهّز البريف</span><i class="btn__circ" aria-hidden="true">←</i></a>
+        <a class="link link--cream" href="#work">شوف الأعمال <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="lbl"><i class="mark" aria-hidden="true"></i>نبدأ</span>
+        <h2 class="h2">نبدأ من بريف.</h2>
+      </div>
+      <div class="shead__side">
+        <p>مفيش فورم طويل ومفيش بيانات تواصل على الموقع. اختار من تحت، والبريف بيتكوّن جاهز تنسخه وتبعته على القناة اللي بتكلمني عليها.</p>
+      </div>
+    </div>
+
+    <div class="brief">
+      <div class="brief__form">
+        <fieldset class="chips" data-group="نوع الشغل">
+          <legend>نوع الشغل</legend>
+          <button type="button" class="chip-b" data-v="حملة سوشيال">حملة سوشيال</button>
+          <button type="button" class="chip-b" data-v="هوية بصرية">هوية بصرية</button>
+          <button type="button" class="chip-b" data-v="واجهة متجر">واجهة متجر</button>
+          <button type="button" class="chip-b" data-v="صفحة هبوط">صفحة هبوط</button>
+          <button type="button" class="chip-b" data-v="إعلان منتج">إعلان منتج</button>
+          <button type="button" class="chip-b" data-v="فيديو منتج">فيديو منتج</button>
+        </fieldset>
+        <fieldset class="chips" data-group="الحجم">
+          <legend>الحجم</legend>
+          <button type="button" class="chip-b" data-v="تصميم واحد">تصميم واحد</button>
+          <button type="button" class="chip-b" data-v="من 3 لـ 5 تصاميم">من 3 لـ 5 تصاميم</button>
+          <button type="button" class="chip-b" data-v="حملة كاملة">حملة كاملة</button>
+          <button type="button" class="chip-b" data-v="لسه مش محدد">لسه مش محدد</button>
+        </fieldset>
+        <fieldset class="chips" data-group="الموعد">
+          <legend>الموعد</legend>
+          <button type="button" class="chip-b" data-v="مستعجل">مستعجل</button>
+          <button type="button" class="chip-b" data-v="خلال أسبوعين">خلال أسبوعين</button>
+          <button type="button" class="chip-b" data-v="مرن">مرن</button>
+        </fieldset>
+      </div>
+      <div class="brief__out">
+        <pre class="brief__text" id="briefText" tabindex="0">بريف مشروع
+
+نوع الشغل: — 
+الحجم: —
+الموعد: —
+
+سطرين عن المنتج: 
+سطرين عن الجمهور: </pre>
+        <div class="brief__actions">
+          <button type="button" class="btn" id="copyBtn"><span>انسخ البريف</span><i class="btn__circ" aria-hidden="true">⧉</i></button>
+          <button type="button" class="link link--btn" id="dlBtn">نزّله كملف نصي</button>
+        </div>
+        <p class="brief__msg" id="briefMsg" role="status" aria-live="polite"></p>
+        <p class="brief__note">الأسعار بتتحدد بعد البريف، على حسب عدد التصاميم والمقاسات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot__strip" aria-hidden="true">
+    <div class="foot__track">
+      <img src="assets/img/sm/p02.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p15.jpg" alt="" width="520" height="342" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p32.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p24.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p40.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p44.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p02.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p15.jpg" alt="" width="520" height="342" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p32.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p24.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p40.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+      <img src="assets/img/sm/p44.jpg" alt="" width="520" height="520" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="foot__word">عبدالعزيز وائل</p>
+    <div class="foot__row">
+      <span class="foot__en">ABDELAZIZ WAEL — GRAPHIC DESIGNER</span>
+      <a class="foot__top" href="#top">فوق <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="foot__credit">أعمال العملاء معروضة هنا باسم العميل. قسم التمارين تصميمات تدريبية أعدت تصميمها من أعمال وجدتها على الإنترنت، من غير عميل.</p>
+    <p class="foot__credit foot__credit--muted">آخر تحديث: ديسمبر 2026</p>
+  </div>
+</footer>
 
 <script>
 (function () {
-  var bar = document.querySelector('.bar');
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navlinks');
   var onScroll = function () {
-    if (window.scrollY > 240) bar.classList.add('is-on'); else bar.classList.remove('is-on');
+    nav.classList.toggle('is-stuck', window.scrollY > 40);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var secs = ['top', 'work', 'services', 'about', 'faq', 'contact'];
+  var navAs = [].slice.call(links.querySelectorAll('a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navAs.forEach(function (a) {
+          a.classList.toggle('is-on', a.getAttribute('href') === '#' + en.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  var brief = document.getElementById('briefText');
+  var msg = document.getElementById('briefMsg');
+  var state = { 'نوع الشغل': '—', 'الحجم': '—', 'الموعد': '—' };
+  var groups = [].slice.call(document.querySelectorAll('.chips'));
+  var render = function () {
+    brief.textContent =
+      'بريف مشروع\n\n' +
+      'نوع الشغل: ' + state['نوع الشغل'] + '\n' +
+      'الحجم: ' + state['الحجم'] + '\n' +
+      'الموعد: ' + state['الموعد'] + '\n\n' +
+      'سطرين عن المنتج: \n' +
+      'سطرين عن الجمهور: ';
+  };
+  groups.forEach(function (g) {
+    var key = g.getAttribute('data-group');
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip-b');
+      if (!b) return;
+      var on = b.classList.contains('is-on');
+      [].slice.call(g.querySelectorAll('.chip-b')).forEach(function (x) { x.classList.remove('is-on'); });
+      if (!on) { b.classList.add('is-on'); state[key] = b.getAttribute('data-v'); }
+      else { state[key] = '—'; }
+      render();
+      msg.textContent = '';
+    });
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  var flash = function (t) { msg.textContent = t; };
+  copyBtn.addEventListener('click', function () {
+    var text = brief.textContent;
+    var done = function () { flash('اتنسخ. ابعته على القناة اللي بتكلمني عليها.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); });
+    } else { fallback(text); }
+    function fallback(t) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) { flash('مقدرتش أنسخ تلقائي. حدد النص وانسخه بإيدك.'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function () {
+    var blob = new Blob([brief.textContent], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'brief.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
+    flash('اتنزل ملف brief.txt.');
+  });
 })();
 </script>
 </body>
