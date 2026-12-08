@@ -1,8 +1,0 @@
-Sound on this site comes from the Ihsan Free SFX Pack.
-Every file is CC0 1.0 (public domain). Credit is not required, given anyway.
-
-tick.mp3   Metal tick 1        - Ihsan Free SFX Pack (Openverse), CC0
-paper.mp3  Paper flip 1 (wav)  - Ihsan Free SFX Pack (Openverse), CC0
-airy.mp3   Paper flip 3 (wav)  - Ihsan Free SFX Pack (Openverse), CC0
-
-Each file was converted to mono 64kbps mp3, trimmed and lightly filtered for web use.

@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body id="top">
 
@@ -33,10 +33,6 @@
     <a class="nav__cta" href="#contact">ابعت بريف<span class="nav__circ" aria-hidden="true">↗</span></a>
     <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="القائمة">
       <span></span><span></span>
-    </button>
-    <button class="nav__snd is-on" id="snd" type="button" aria-pressed="true" aria-label="الصوت شغال — اقفله" title="الصوت شغال">
-      <svg class="nav__snd-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.6h3.1L12 5.5v13L7.1 14.4H4z" fill="currentColor"/><path d="M15.4 8.7a4.6 4.6 0 0 1 0 6.6M18 6.1a8 8 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      <svg class="nav__snd-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.6h3.1L12 5.5v13L7.1 14.4H4z" fill="currentColor"/><path d="M15.6 9.7l4.7 4.6M20.3 9.7l-4.7 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
     </button>
   </div>
 </nav>
@@ -941,125 +937,6 @@
 })();
 </script>
 
-<script>
-/* sound: silent until the first gesture, then a few short cues. Nothing here can break the page. */
-(function () {
-  var btn = document.getElementById('snd');
-  if (!btn) return;
-  var KEY = 'az-sfx';
-  var FILES = {
-    tick: 'assets/sfx/tick.mp3',
-    paper: 'assets/sfx/paper.mp3',
-    airy: 'assets/sfx/airy.mp3'
-  };
-  var LEVEL = { tick: 0.07, paper: 0.085, airy: 0.06 };
-  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var on, ctx = null, buf = {}, loading = false, armed = false, lastAt = 0;
 
-  try {
-    var saved = localStorage.getItem(KEY);
-    on = saved === null ? !reduce : saved === 'on';
-  } catch (e) { on = !reduce; }
-
-  function paint() {
-    btn.classList.toggle('is-on', !!on);
-    btn.classList.toggle('is-off', !on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'الصوت شغال — اقفله' : 'الصوت مقفول — شغّله');
-    btn.setAttribute('title', on ? 'الصوت شغال' : 'الصوت مقفول');
-  }
-
-  function load() {
-    if (!ctx || loading) return;
-    loading = true;
-    Object.keys(FILES).forEach(function (k) {
-      fetch(FILES[k])
-        .then(function (r) { return r.arrayBuffer(); })
-        .then(function (b) { return ctx.decodeAudioData(b); })
-        .then(function (ab) { buf[k] = ab; })
-        .catch(function () {});
-    });
-  }
-
-  function arm() {
-    if (armed || !on) return;
-    armed = true;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ctx = new AC();
-      load();
-    } catch (e) { ctx = null; }
-  }
-
-  function fire(name) {
-    try {
-      lastAt = Date.now();
-      var s = ctx.createBufferSource();
-      var g = ctx.createGain();
-      s.buffer = buf[name];
-      g.gain.value = LEVEL[name] || 0.12;
-      s.connect(g);
-      g.connect(ctx.destination);
-      s.start(0);
-    } catch (e) {}
-  }
-
-  function play(name) {
-    if (!on || !ctx || !buf[name]) return;
-    try {
-      if (ctx.state === 'suspended') {
-        ctx.resume().then(function () { fire(name); }).catch(function () {});
-        return;
-      }
-      fire(name);
-    } catch (e) {}
-  }
-
-  paint();
-
-  /* arm on the first real gesture, whatever it happens to be */
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-    window.addEventListener(ev, arm, { once: true, passive: true, capture: true });
-  });
-  window.addEventListener('scroll', function () { if (window.scrollY > 8) arm(); }, { passive: true });
-
-  /* the toggle: clearly on or off, and it remembers his choice */
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    on = !on;
-    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e2) {}
-    paint();
-    if (on) { arm(); play('click'); }
-  });
-
-  /* which control makes which sound: one dry tick for controls, a page turn for moves between places */
-  var SECTION = { '#top': 1, '#work': 1, '#services': 1, '#about': 1, '#faq': 1, '#contact': 1 };
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('#snd')) return;
-    if (t.closest('.wcard')) { play('paper'); return; }
-    if (t.closest('.pv__fig, .lb__nav, .lb__x, .lb')) { play('tick'); return; }
-    var a = t.closest('a[href^="#"]');
-    if (a) { play(SECTION[a.getAttribute('href')] ? 'paper' : 'tick'); return; }
-    if (t.closest('.fbtn, button, .btn, .link, .acc__q')) play('tick');
-  }, true);
-
-  /* the folders lifting into place, once, the first time the work grid comes into view */
-  var wg = document.getElementById('wgrid');
-  if (wg && 'IntersectionObserver' in window) {
-    var iw = new IntersectionObserver(function (es) {
-      for (var i = 0; i < es.length; i++) {
-        if (!es[i].isIntersecting) continue;
-        iw.disconnect();
-        if (Date.now() - lastAt < 600) return;
-        play('airy');
-        return;
-      }
-    }, { threshold: 0.25 });
-    iw.observe(wg);
-  }
-})();
-</script>
 </body>
 </html>
