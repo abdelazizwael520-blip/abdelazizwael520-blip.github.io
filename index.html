@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body id="top">
 
@@ -948,12 +948,11 @@
   if (!btn) return;
   var KEY = 'az-sfx';
   var FILES = {
-    click: 'assets/sfx/click.mp3',
-    whoosh: 'assets/sfx/whoosh.mp3',
-    pop: 'assets/sfx/pop.mp3',
-    sparkle: 'assets/sfx/sparkle.mp3'
+    tick: 'assets/sfx/tick.mp3',
+    paper: 'assets/sfx/paper.mp3',
+    airy: 'assets/sfx/airy.mp3'
   };
-  var LEVEL = { click: 0.13, whoosh: 0.09, pop: 0.15, sparkle: 0.08 };
+  var LEVEL = { tick: 0.07, paper: 0.085, airy: 0.06 };
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var on, ctx = null, buf = {}, loading = false, armed = false;
 
@@ -1033,44 +1032,30 @@
     if (on) { arm(); play('click'); }
   });
 
-  /* which control makes which sound */
+  /* which control makes which sound: one dry tick for controls, a page turn for moves between places */
   var SECTION = { '#top': 1, '#work': 1, '#services': 1, '#about': 1, '#faq': 1, '#contact': 1 };
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest || t.closest('#snd')) return;
-    if (t.closest('.pv__fig, .lb__nav, .lb__x, .lb')) { play('click'); return; }
-    if (t.closest('.wcard')) { play('pop'); return; }
+    if (t.closest('.wcard')) { play('paper'); return; }
+    if (t.closest('.pv__fig, .lb__nav, .lb__x, .lb')) { play('tick'); return; }
     var a = t.closest('a[href^="#"]');
-    if (a) { play(SECTION[a.getAttribute('href')] ? 'whoosh' : 'click'); return; }
-    if (t.closest('.fbtn, button, .btn, .link, .acc__q')) play('click');
+    if (a) { play(SECTION[a.getAttribute('href')] ? 'paper' : 'tick'); return; }
+    if (t.closest('.fbtn, button, .btn, .link, .acc__q')) play('tick');
   }, true);
 
-  /* a quiet whoosh as a folder card lifts under the pointer (desktop pointers only) */
-  var hoverOK = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (hoverOK && !reduce) {
-    var lastHover = 0;
-    document.addEventListener('pointerover', function (e) {
-      var c = e.target && e.target.closest && e.target.closest('.wcard');
-      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
-      var now = Date.now();
-      if (now - lastHover < 700) return;
-      lastHover = now;
-      play('whoosh');
-    }, true);
-  }
-
-  /* the statement gets one sparkle, the first time it comes into view */
-  var q = document.querySelector('.quote__q');
-  if (q && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
+  /* the folders lifting into place, once, the first time the work grid comes into view */
+  var wg = document.getElementById('wgrid');
+  if (wg && 'IntersectionObserver' in window) {
+    var iw = new IntersectionObserver(function (es) {
       for (var i = 0; i < es.length; i++) {
         if (!es[i].isIntersecting) continue;
-        io.disconnect();
-        play('sparkle');
+        iw.disconnect();
+        play('airy');
         return;
       }
-    }, { threshold: 0.5 });
-    io.observe(q);
+    }, { threshold: 0.25 });
+    iw.observe(wg);
   }
 })();
 </script>

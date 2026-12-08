@@ -1,9 +1,8 @@
-Sound effects on this site come from the Ihsan Free SFX Pack.
+Sound on this site comes from the Ihsan Free SFX Pack.
 Every file is CC0 1.0 (public domain). Credit is not required, given anyway.
 
-click.mp3    SFX UI Button Click - suntemple - freesound.org/people/suntemple/sounds/253168
-whoosh.mp3   Swosh swoosh whoosh air sound - freesound (Openverse), CC0
-pop.mp3      Pop sound - freesound (Openverse), CC0
-sparkle.mp3  Sparkle - freesound (Openverse), CC0 (trimmed and faded)
+tick.mp3   Metal tick 1        - Ihsan Free SFX Pack (Openverse), CC0
+paper.mp3  Paper flip 1 (wav)  - Ihsan Free SFX Pack (Openverse), CC0
+airy.mp3   Paper flip 3 (wav)  - Ihsan Free SFX Pack (Openverse), CC0
 
-Each file was converted to mono 64kbps mp3 and shortened for web use.
+Each file was converted to mono 64kbps mp3, trimmed and lightly filtered for web use.
