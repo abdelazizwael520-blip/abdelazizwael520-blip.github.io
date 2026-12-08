@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body id="top">
 
@@ -33,6 +33,10 @@
     <a class="nav__cta" href="#contact">ابعت بريف<span class="nav__circ" aria-hidden="true">↗</span></a>
     <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="القائمة">
       <span></span><span></span>
+    </button>
+    <button class="nav__snd is-on" id="snd" type="button" aria-pressed="true" aria-label="الصوت شغال — اقفله" title="الصوت شغال">
+      <svg class="nav__snd-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.6h3.1L12 5.5v13L7.1 14.4H4z" fill="currentColor"/><path d="M15.4 8.7a4.6 4.6 0 0 1 0 6.6M18 6.1a8 8 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <svg class="nav__snd-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.6h3.1L12 5.5v13L7.1 14.4H4z" fill="currentColor"/><path d="M15.6 9.7l4.7 4.6M20.3 9.7l-4.7 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
     </button>
   </div>
 </nav>
@@ -933,6 +937,140 @@
       if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
     }, { passive: true });
     parallax();
+  }
+})();
+</script>
+
+<script>
+/* sound: silent until the first gesture, then a few short cues. Nothing here can break the page. */
+(function () {
+  var btn = document.getElementById('snd');
+  if (!btn) return;
+  var KEY = 'az-sfx';
+  var FILES = {
+    click: 'assets/sfx/click.mp3',
+    whoosh: 'assets/sfx/whoosh.mp3',
+    pop: 'assets/sfx/pop.mp3',
+    sparkle: 'assets/sfx/sparkle.mp3'
+  };
+  var LEVEL = { click: 0.13, whoosh: 0.09, pop: 0.15, sparkle: 0.08 };
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var on, ctx = null, buf = {}, loading = false, armed = false;
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    on = saved === null ? !reduce : saved === 'on';
+  } catch (e) { on = !reduce; }
+
+  function paint() {
+    btn.classList.toggle('is-on', !!on);
+    btn.classList.toggle('is-off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'الصوت شغال — اقفله' : 'الصوت مقفول — شغّله');
+    btn.setAttribute('title', on ? 'الصوت شغال' : 'الصوت مقفول');
+  }
+
+  function load() {
+    if (!ctx || loading) return;
+    loading = true;
+    Object.keys(FILES).forEach(function (k) {
+      fetch(FILES[k])
+        .then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { return ctx.decodeAudioData(b); })
+        .then(function (ab) { buf[k] = ab; })
+        .catch(function () {});
+    });
+  }
+
+  function arm() {
+    if (armed || !on) return;
+    armed = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      load();
+    } catch (e) { ctx = null; }
+  }
+
+  function fire(name) {
+    try {
+      var s = ctx.createBufferSource();
+      var g = ctx.createGain();
+      s.buffer = buf[name];
+      g.gain.value = LEVEL[name] || 0.12;
+      s.connect(g);
+      g.connect(ctx.destination);
+      s.start(0);
+    } catch (e) {}
+  }
+
+  function play(name) {
+    if (!on || !ctx || !buf[name]) return;
+    try {
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(function () { fire(name); }).catch(function () {});
+        return;
+      }
+      fire(name);
+    } catch (e) {}
+  }
+
+  paint();
+
+  /* arm on the first real gesture, whatever it happens to be */
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, arm, { once: true, passive: true, capture: true });
+  });
+  window.addEventListener('scroll', function () { if (window.scrollY > 8) arm(); }, { passive: true });
+
+  /* the toggle: clearly on or off, and it remembers his choice */
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    on = !on;
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e2) {}
+    paint();
+    if (on) { arm(); play('click'); }
+  });
+
+  /* which control makes which sound */
+  var SECTION = { '#top': 1, '#work': 1, '#services': 1, '#about': 1, '#faq': 1, '#contact': 1 };
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('#snd')) return;
+    if (t.closest('.pv__fig, .lb__nav, .lb__x, .lb')) { play('click'); return; }
+    if (t.closest('.wcard')) { play('pop'); return; }
+    var a = t.closest('a[href^="#"]');
+    if (a) { play(SECTION[a.getAttribute('href')] ? 'whoosh' : 'click'); return; }
+    if (t.closest('.fbtn, button, .btn, .link, .acc__q')) play('click');
+  }, true);
+
+  /* a quiet whoosh as a folder card lifts under the pointer (desktop pointers only) */
+  var hoverOK = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (hoverOK && !reduce) {
+    var lastHover = 0;
+    document.addEventListener('pointerover', function (e) {
+      var c = e.target && e.target.closest && e.target.closest('.wcard');
+      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+      var now = Date.now();
+      if (now - lastHover < 700) return;
+      lastHover = now;
+      play('whoosh');
+    }, true);
+  }
+
+  /* the statement gets one sparkle, the first time it comes into view */
+  var q = document.querySelector('.quote__q');
+  if (q && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (!es[i].isIntersecting) continue;
+        io.disconnect();
+        play('sparkle');
+        return;
+      }
+    }, { threshold: 0.5 });
+    io.observe(q);
   }
 })();
 </script>
