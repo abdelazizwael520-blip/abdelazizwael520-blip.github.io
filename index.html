@@ -954,7 +954,7 @@
   };
   var LEVEL = { tick: 0.07, paper: 0.085, airy: 0.06 };
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var on, ctx = null, buf = {}, loading = false, armed = false;
+  var on, ctx = null, buf = {}, loading = false, armed = false, lastAt = 0;
 
   try {
     var saved = localStorage.getItem(KEY);
@@ -994,6 +994,7 @@
 
   function fire(name) {
     try {
+      lastAt = Date.now();
       var s = ctx.createBufferSource();
       var g = ctx.createGain();
       s.buffer = buf[name];
@@ -1051,6 +1052,7 @@
       for (var i = 0; i < es.length; i++) {
         if (!es[i].isIntersecting) continue;
         iw.disconnect();
+        if (Date.now() - lastAt < 600) return;
         play('airy');
         return;
       }
